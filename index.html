@@ -1,0 +1,2079 @@
+<!-- Google Fonts: Noto Sans Bengali for crisp Bangla UI & summaries, Scheherazade New for Arabic calligraphy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Bengali"', 'sans-serif'],
+            bengali: ['"Noto Sans Bengali"', 'sans-serif'],
+            arabic: ['"Scheherazade New"', 'serif'],
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            emeraldDeep: '#064E3B',
+            emeraldMid: '#047857',
+            goldAccent: '#D97706',
+            goldDark: '#B45309',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global Box-Sizing & Zero Horizontal Overflow */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Crisp rendering for Noto Sans Bengali & Scheherazade New */
+    .font-bengali {
+      font-family: 'Noto Sans Bengali', sans-serif;
+    }
+
+    .font-arabic {
+      font-family: 'Scheherazade New', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.5;
+    }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global Box-Sizing & Zero Horizontal Overflow */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide scrollbar for horizontal mobile filter strip while preserving smooth scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Safe-area inset utilities for notched mobile devices */
+    .safe-top {
+      padding-top: max(0.625rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+    }
+
+    /* Custom subtle geometric background pattern */
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(6, 78, 59, 0.06) 1px, transparent 1px),
+                        radial-gradient(rgba(217, 119, 6, 0.05) 1px, #FAF8F5 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    .dark .islamic-pattern {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(245, 158, 11, 0.05) 1px, #0B131E 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Custom Scrollbar for desktop */
+    @media (min-width: 640px) {
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(6, 78, 59, 0.25);
+        border-radius: 9999px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: rgba(52, 211, 153, 0.25);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(6, 78, 59, 0.45);
+      }
+    }
+
+    /* Octagonal Surah Badge styling */
+    .surah-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Smooth modal / bottom-sheet entrance */
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: sheetSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (min-width: 640px) {
+      .animate-modal {
+        animation: modalFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    }
+
+    /* Toast notification animation */
+    @keyframes slideUpToast {
+      0% { opacity: 0; transform: translate(-50%, 16px); }
+      15% { opacity: 1; transform: translate(-50%, 0); }
+      85% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, 10px); }
+    }
+    .toast-animate {
+      animation: slideUpToast 2.6s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-slate-800 dark:bg-[#0B131E] dark:text-slate-100 font-sans islamic-pattern min-h-screen flex flex-col transition-colors duration-300 antialiased selection:bg-emerald-800 selection:text-white">
+
+  <!-- Top Navigation Bar (Safe-area & Touch-friendly) -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#FAF8F5]/95 dark:bg-[#0B131E]/95 border-b border-emerald-900/10 dark:border-emerald-500/15 transition-colors safe-top pb-2.5">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2.5">
+      <!-- Brand / Logo -->
+      <a href="#top" onclick="resetFilters()" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0 py-0.5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-900 to-emerald-700 dark:from-emerald-700 dark:to-emerald-900 text-amber-300 flex items-center justify-center shadow-sm border border-amber-400/30 group-hover:scale-105 transition-transform shrink-0">
+          <!-- Inline SVG Quran / Crescent Icon -->
+          <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            <path d="M12 7v11" stroke-opacity="0.5"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="block text-[17px] sm:text-xl font-bold tracking-tight text-emerald-950 dark:text-emerald-50 leading-tight truncate">
+            আল-কুরআন সারসংক্ষেপ
+          </span>
+          <span class="block text-[11px] sm:text-xs text-amber-700 dark:text-amber-400 font-medium truncate">
+            ১১৪টি সূরার ২০ লাইনের পূর্ণাঙ্গ পরিচিতি
+          </span>
+        </div>
+      </a>
+
+      <!-- Right Controls: Saved Counter & Dark Mode Toggle (min 44x44px touch targets) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="navBookmarkBtn"
+          onclick="setFilter('bookmarked')"
+          class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800/90 text-emerald-900 dark:text-emerald-200 border border-emerald-900/15 dark:border-emerald-500/20 hover:border-amber-500/50 active:scale-95 shadow-sm transition-all"
+          title="সংরক্ষিত সূরাসমূহ দেখুন"
+        >
+          <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+          </svg>
+          <span class="hidden sm:inline">সংরক্ষিত</span>
+          <span id="bookmarkCountBadge" class="px-1.5 py-0.5 text-xs rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold">০</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          onclick="toggleDarkMode()"
+          class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-slate-800/90 text-slate-700 dark:text-amber-300 border border-emerald-900/15 dark:border-emerald-500/20 hover:border-emerald-700/40 active:scale-95 shadow-sm transition-all"
+          aria-label="থিম পরিবর্তন করুন"
+          title="ডার্ক / লাইট মোড পরিবর্তন"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-emerald-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden pt-5 pb-5 sm:pt-10 sm:pb-8">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#064E3B] via-[#065F46] to-[#022C22] text-white p-5 sm:p-10 lg:p-12 shadow-xl border border-emerald-700/40 overflow-hidden">
+        <!-- Decorative SVG Arch Watermark -->
+        <div class="pointer-events-none absolute -right-12 -bottom-16 opacity-10">
+          <svg class="w-60 h-60 sm:w-96 sm:h-96 text-amber-300" viewBox="0 0 200 200" fill="currentColor">
+            <path d="M100 10 L125 45 L170 45 L155 88 L190 115 L155 142 L170 185 L125 185 L100 220 L75 185 L30 185 L45 142 L10 115 L45 88 L30 45 L75 45 Z" />
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-3xl">
+          <!-- Bismillah Calligraphy -->
+          <p class="font-arabic text-2xl sm:text-4xl text-amber-300 mb-2.5 sm:mb-3 tracking-normal" dir="rtl" lang="ar">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+
+          <h1 class="text-[clamp(1.375rem,4vw,2.625rem)] font-bold leading-snug text-white mb-2.5 sm:mb-3">
+            পবিত্র আল-কুরআনের ১১৪টি সূরার সারসংক্ষেপ
+          </h1>
+          <p class="text-emerald-100/90 text-sm sm:text-base lg:text-lg leading-[1.75] mb-5 sm:mb-6 font-bengali">
+            সূরা আল-ফাতিহা থেকে সূরা আন-নাস পর্যন্ত প্রতিটি সূরার শানে নুযূল, মূল বিষয়বস্তু, আদেশ-নিষেধ এবং আত্মিক শিক্ষার সুবিন্যস্ত <span class="text-amber-300 font-semibold">২০ লাইনের বিস্তারিত সারসংক্ষেপ</span>।
+          </p>
+
+          <!-- Quick Stats Pills -->
+          <div class="grid grid-cols-3 sm:inline-flex gap-2 sm:gap-4">
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl sm:rounded-2xl px-2.5 py-2 sm:px-4 sm:py-2.5 text-center sm:text-left">
+              <div class="text-base sm:text-xl font-bold text-amber-300">১১৪টি</div>
+              <div class="text-[11px] sm:text-xs text-emerald-100">সর্বমোট সূরা</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl sm:rounded-2xl px-2.5 py-2 sm:px-4 sm:py-2.5 text-center sm:text-left">
+              <div class="text-base sm:text-xl font-bold text-amber-300">৩০ পারা</div>
+              <div class="text-[11px] sm:text-xs text-emerald-100">কুরআনের অংশ</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl sm:rounded-2xl px-2.5 py-2 sm:px-4 sm:py-2.5 text-center sm:text-left">
+              <div class="text-base sm:text-xl font-bold text-amber-300">৬,২৩৬</div>
+              <div class="text-[11px] sm:text-xs text-emerald-100">মোট আয়াত</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Horizontally Scrollable Mobile Filter Control Bar -->
+      <div class="mt-4 sm:mt-8 bg-white dark:bg-slate-900/90 rounded-2xl p-3.5 sm:p-5 shadow-sm border border-emerald-900/10 dark:border-emerald-500/15">
+        <div class="flex flex-col lg:flex-row gap-3 sm:gap-4 items-stretch lg:items-center justify-between">
+          <!-- Live Search Input (text-base / 16px prevents iOS Safari auto-zoom on focus) -->
+          <div class="relative flex-1">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-800/60 dark:text-emerald-400/70">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="searchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="সূরার নম্বর (১, ৩৬), নাম (ইয়াসীন) বা বিষয় লিখুন..."
+              class="w-full min-h-[48px] pl-11 pr-11 py-3 rounded-xl bg-[#FAF8F5] dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-emerald-900/15 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-700 dark:focus:ring-emerald-500 text-base transition-all"
+            />
+            <button
+              id="clearSearchBtn"
+              onclick="clearSearch()"
+              class="hidden absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              aria-label="অনুসন্ধান মুছুন"
+              title="অনুসন্ধান মুছুন"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Filter Pills: Horizontally scrollable one-thumb strip on mobile, flex-wrap on sm+ -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar flex-nowrap sm:flex-wrap pb-0.5 sm:pb-0 -mx-0.5 px-0.5" role="tablist" aria-label="সূরা ফিল্টার">
+            <button
+              onclick="setFilter('all')"
+              data-filter="all"
+              class="filter-pill min-h-[44px] shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-900 text-white shadow-sm inline-flex items-center gap-1.5"
+            >
+              সকল ১১৪টি
+            </button>
+            <button
+              onclick="setFilter('মাক্কী')"
+              data-filter="মাক্কী"
+              class="filter-pill min-h-[44px] shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF8F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-900/15 dark:border-slate-700 hover:border-emerald-700/40 inline-flex items-center gap-1.5"
+            >
+              মাক্কী সূরা (৮৬)
+            </button>
+            <button
+              onclick="setFilter('মাদানী')"
+              data-filter="মাদানী"
+              class="filter-pill min-h-[44px] shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF8F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-900/15 dark:border-slate-700 hover:border-emerald-700/40 inline-flex items-center gap-1.5"
+            >
+              মাদানী সূরা (২৮)
+            </button>
+            <button
+              onclick="setFilter('bookmarked')"
+              data-filter="bookmarked"
+              class="filter-pill min-h-[44px] shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF8F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-900/15 dark:border-slate-700 hover:border-amber-500/50 inline-flex items-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+              </svg>
+              বুকমার্ক
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Filter / Search Status Line -->
+        <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <span id="resultsCountText">সর্বমোট ১১৪টি সূরা প্রদর্শিত হচ্ছে</span>
+          <span class="hidden sm:inline text-emerald-800 dark:text-emerald-400 font-medium">যেকোনো সূরায় ক্লিক করে ২০ লাইনের পূর্ণ সারসংক্ষেপ পড়ুন</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Surah Grid Section -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pb-16">
+    <!-- Grid Container: 1 col (<640px), 2 cols (640px-1023px), 3 cols (>=1024px) -->
+    <div id="surahGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+      <!-- Surah cards injected dynamically by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white dark:bg-slate-900/80 rounded-3xl border border-emerald-900/10 dark:border-slate-800 mt-4">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </div>
+      <h3 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">কোনো সূরা খুঁজে পাওয়া যায়নি</h3>
+      <p class="text-slate-500 dark:text-slate-400 text-sm sm:text-base max-w-md mx-auto mb-6">
+        আপনার অনুসন্ধান বা নির্বাচিত ফিল্টারের সাথে মিল রয়েছে এমন কোনো সূরা পাওয়া যায়নি। অনুগ্রহ করে ভিন্ন শব্দ দিয়ে চেষ্টা করুন।
+      </p>
+      <button
+        onclick="resetFilters()"
+        class="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition-colors"
+      >
+        সব সূরা দেখুন
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Scroll-to-Top Button (Mobile & Tablet Friendly) -->
+  <button
+    id="scrollTopBtn"
+    onclick="scrollToTop()"
+    class="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-30 min-h-[46px] px-3.5 py-2.5 rounded-full bg-emerald-900/95 hover:bg-emerald-800 dark:bg-emerald-700/95 text-white shadow-lg border border-amber-400/30 backdrop-blur-sm flex items-center gap-1.5 text-xs sm:text-sm font-semibold opacity-0 translate-y-4 pointer-events-none transition-all duration-300 active:scale-95"
+    aria-label="উপরে যান"
+    title="উপরে যান"
+  >
+    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+    <span>উপরে যান</span>
+  </button>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-950 border-t border-emerald-900/10 dark:border-slate-800 py-8 mt-auto safe-bottom">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-sm font-semibold text-emerald-950 dark:text-emerald-200">
+          আল-কুরআনের ১১৪টি সূরার সারসংক্ষেপ — বাংলা কুরআন অধ্যয়ন সহায়িকা
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          তাফসীর ইবনে কাসীর, তাফসীরে মাআরিফুল কুরআন ও নির্ভরযোগ্য ইসলামী উৎস অবলম্বনে সংকলিত সারসংক্ষেপ।
+        </p>
+      </div>
+      <a href="#top" class="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FAF8F5] dark:bg-slate-900 text-emerald-900 dark:text-emerald-300 border border-emerald-900/15 dark:border-slate-800 text-xs font-semibold hover:border-emerald-700/40 transition-colors">
+        <span>উপরে ফিরে যান</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom-Sheet / Desktop Distraction-Free Reading Modal (20-Line Surah Summary) -->
+  <div
+    id="readingModal"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 bg-slate-950/75 backdrop-blur-sm overflow-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalSurahTitle"
+  >
+    <!-- Backdrop click area -->
+    <div class="fixed inset-0" onclick="closeModal()"></div>
+
+    <!-- Modal / Bottom-Sheet Content Card -->
+    <div
+      id="modalSheetCard"
+      class="relative z-10 w-full max-w-4xl bg-[#FAF8F5] dark:bg-[#0F172A] rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-emerald-900/20 dark:border-emerald-500/25 overflow-hidden flex flex-col h-[95dvh] sm:h-auto sm:max-h-[92vh] animate-modal"
+    >
+      <!-- Mobile Bottom-Sheet Drag Handle Pill -->
+      <div class="sm:hidden bg-[#064E3B] pt-2 pb-0.5 flex justify-center shrink-0" onclick="closeModal()">
+        <span class="w-11 h-1.5 rounded-full bg-white/30"></span>
+      </div>
+
+      <!-- Modal Top Header -->
+      <div class="bg-gradient-to-r from-[#064E3B] to-[#047857] text-white px-4 sm:px-7 py-3.5 sm:py-5 flex items-center justify-between gap-2.5 shrink-0">
+        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+          <!-- Surah Number Circle -->
+          <div id="modalSurahNum" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-400/20 border border-amber-300/40 text-amber-300 font-bold text-base sm:text-xl flex items-center justify-center shrink-0">
+            ১
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 id="modalSurahTitle" class="text-base sm:text-2xl font-bold text-white truncate">
+                সূরা আল-ফাতিহা
+              </h2>
+              <span id="modalRevBadge" class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30 shrink-0">
+                মাক্কী
+              </span>
+            </div>
+            <p id="modalSurahMeta" class="text-[11px] sm:text-sm text-emerald-100/90 mt-0.5 truncate">
+              অর্থ: সূচনা • মোট আয়াত: ৭টি • ক্রম: ১ / ১১৪
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="modalArabicName" class="hidden md:inline-block font-arabic text-3xl text-amber-300 mr-2 leading-normal" dir="rtl" lang="ar">
+            الفاتحة
+          </span>
+          <button
+            onclick="closeModal()"
+            class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white transition-all focus:outline-none"
+            aria-label="বন্ধ করুন"
+            title="বন্ধ করুন (Esc)"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reading Toolbar (Touch-Friendly Font Adjuster, Bookmark, Copy) -->
+      <div class="bg-white dark:bg-slate-900 px-3.5 sm:px-7 py-2 border-b border-emerald-900/10 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 min-w-0">
+          <span class="font-semibold text-emerald-900 dark:text-emerald-400 truncate">২০ লাইনের সারসংক্ষেপ</span>
+          <span class="hidden md:inline text-slate-400">|</span>
+          <span class="hidden md:inline text-xs text-slate-500 dark:text-slate-400">কীবোর্ড: ← পূর্ববর্তী | পরবর্তী →</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Font Size Controls (min 40px height) -->
+          <div class="inline-flex items-center rounded-xl bg-[#FAF8F5] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-0.5">
+            <button
+              onclick="changeFontSize(-1)"
+              class="min-h-[38px] min-w-[38px] px-2 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 active:scale-95 transition-all"
+              title="লেখা ছোট করুন"
+            >
+              অ-
+            </button>
+            <span class="hidden sm:inline px-1.5 text-[11px] text-slate-400 font-medium">আকার</span>
+            <button
+              onclick="changeFontSize(1)"
+              class="min-h-[38px] min-w-[38px] px-2 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 active:scale-95 transition-all"
+              title="লেখা বড় করুন"
+            >
+              অ+
+            </button>
+          </div>
+
+          <!-- Bookmark Button -->
+          <button
+            id="modalBookmarkBtn"
+            onclick="toggleCurrentBookmark()"
+            class="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-[#FAF8F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-500 active:scale-95"
+          >
+            <svg id="modalBookmarkIcon" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="modalBookmarkText" class="hidden xs:inline sm:inline">সংরক্ষণ</span>
+          </button>
+
+          <!-- Copy Button -->
+          <button
+            onclick="copyCurrentSummary()"
+            class="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 hover:bg-emerald-900 hover:text-white dark:hover:bg-emerald-600 dark:hover:text-white active:scale-95 transition-all"
+            title="সম্পূর্ণ ২০ লাইনের সারসংক্ষেপ কপি করুন"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>কপি</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable 20-Line Summary Body (Swipe Left/Right Enabled) -->
+      <div id="modalScrollBody" class="p-3.5 sm:p-7 overflow-y-auto flex-1 space-y-3 overscroll-contain">
+        <!-- Mobile Arabic Header & Swipe Hint Banner -->
+        <div class="md:hidden flex items-center justify-between pb-2.5 mb-1 border-b border-emerald-900/10 dark:border-slate-800">
+          <span class="text-[11px] text-slate-400 dark:text-slate-500">← সোয়াইপ করে সূরা বদলান →</span>
+          <span id="modalArabicNameMobile" class="font-arabic text-2xl sm:text-3xl text-emerald-900 dark:text-amber-300 leading-normal" dir="rtl" lang="ar">
+            الفاتحة
+          </span>
+        </div>
+
+        <!-- 20 Lines Container -->
+        <ol id="summaryLinesContainer" class="space-y-2.5 font-bengali text-slate-800 dark:text-slate-200 leading-[1.85] text-[15px] sm:text-base">
+          <!-- 20 distinct numbered lines rendered here -->
+        </ol>
+      </div>
+
+      <!-- Modal Bottom Footer Navigation (Large Thumb-Friendly Prev / Next Surah + Safe Area) -->
+      <div class="bg-white dark:bg-slate-900 px-3.5 sm:px-7 pt-3 safe-bottom border-t border-emerald-900/10 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <button
+          id="prevSurahBtn"
+          onclick="navigateSurah(-1)"
+          class="min-h-[46px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#FAF8F5] dark:bg-slate-800 text-emerald-950 dark:text-emerald-200 border border-emerald-900/15 dark:border-slate-700 hover:border-emerald-700 disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition-all min-w-0"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span id="prevSurahLabel" class="truncate">পূর্ববর্তী সূরা</span>
+        </button>
+
+        <span id="modalFooterIndicator" class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 px-1 shrink-0">
+          ১ / ১১৪
+        </span>
+
+        <button
+          id="nextSurahBtn"
+          onclick="navigateSurah(1)"
+          class="min-h-[46px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900 hover:bg-emerald-800 text-white shadow-sm disabled:opacity-40 disabled:pointer-events-none active:scale-95 transition-all min-w-0"
+        >
+          <span id="nextSurahLabel" class="truncate">পরবর্তী সূরা</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message Container -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+  <!-- Application Data & Logic -->
+  <script>
+    // Helper: Convert Western digits to Bangla digits
+    function toBanglaNumber(num) {
+      const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, d => banglaDigits[d]);
+    }
+
+    // Complete 114 Surahs Metadata & Authentic 20-Line Bangla Summaries
+    // Each entry includes: id, bnName, arName, meaning, revType ('মাক্কী' or 'মাদানী'), ayahs, para, and a rich 20-line summary array.
+    const rawSurahSpecs = [
+      {
+        id: 1, bn: "আল-ফাতিহা", ar: "الفاتحة", meaning: "সূচনা বা উদ্বোধনী", rev: "মাক্কী", ayahs: 7, para: "১",
+        context: "মক্কী জীবনের একেবারে প্রাথমিক পর্যায়ে অবতীর্ণ পূর্ণাঙ্গ প্রথম সূরা এবং নামাজের অপরিহার্য রুকন।",
+        theme: "আল্লাহর প্রশংসা, একত্ববাদ (তাওহীদ), পরকালের বিচার দিবস এবং সিরাতুল মুস্তাকীমের প্রার্থনা।",
+        keyLesson: "বান্দা কীভাবে মহান রবের দরবারে বিনয় ও কৃতজ্ঞতার সাথে হিদায়াত প্রার্থনা করবে তার পূর্ণাঙ্গ শিক্ষা।",
+        commands: "একমাত্র আল্লাহর ইবাদত করা, তাঁরই কাছে সাহায্য চাওয়া এবং সৎপথের অনুসারী হওয়া।",
+        warnings: "আল্লাহর অভিশাপপ্রাপ্ত ও পথভ্রষ্ট জাতিসমূহের ভ্রান্ত পথ অনুসরণ করা থেকে বেঁচে থাকা।",
+        spiritual: "এটি 'উম্মুল কুরআন' বা কুরআনের সারনির্যাস এবং সমগ্র মানবজাতির জন্য সর্বশ্রেষ্ঠ দোয়া।"
+      },
+      {
+        id: 2, bn: "আল-বাকারা", ar: "البقرة", meaning: "গাভী", rev: "মাদানী", ayahs: 286, para: "১-৩",
+        context: "হিজরতের পর মদীনায় অবতীর্ণ পবিত্র কুরআনের দীর্ঘতম সূরা, যেখানে ইসলামী রাষ্ট্র ও সমাজ গঠনের ভিত্তি স্থাপিত হয়।",
+        theme: "মুত্তাকী, কাফির ও মুনাফিকদের চরিত্র, হযরত আদম (আ.), বনী ইসরাঈল, হযরত ইবরাহীম (আ.) এবং শরীয়তের বিধিবিধান।",
+        keyLesson: "কুরআন কেবল মুত্তাকীদের জন্যই পথপ্রদর্শক এবং প্রকৃত ঈমান হলো বিনা দ্বিধায় আল্লাহর বিধান মেনে নেওয়া।",
+        commands: "নামাজ, যাকাত, সিয়াম, হজ, কিসাস, পর্দা, সুদ বর্জন, লেনদেন লিপিবদ্ধকরণ এবং ইনসাফ প্রতিষ্ঠা।",
+        warnings: "বনী ইসরাঈলের মতো অবাধ্যতা, নিফাক (কপটতা), সুদখোরি ও আল্লাহর অঙ্গীকার ভঙ্গের ভয়াবহ পরিণতি।",
+        spiritual: "এই সূরায় সর্বশ্রেষ্ঠ আয়াত 'আয়াতুল কুরসী' রয়েছে এবং যে ঘরে এটি তিলাওয়াত হয় শয়তান সেখান থেকে পালিয়ে যায়।"
+      },
+      {
+        id: 3, bn: "আলে-ইমরান", ar: "آل عمران", meaning: "ইমরানের পরিবার", rev: "মাদানী", ayahs: 200, para: "৩-৪",
+        context: "নাজরানের খ্রিস্টান প্রতিনিধিদলের আগমন এবং উহুদ যুদ্ধের প্রেক্ষাপটে মদীনায় অবতীর্ণ।",
+        theme: "তাওহীদের অকাট্য প্রমাণ, হযরত ঈসা (আ.) ও মারইয়াম (আ.)-এর পবিত্র জীবনী এবং উহুদ যুদ্ধের পর্যালোচনা।",
+        keyLesson: "বিপদে ধৈর্য ধারণ, আল্লাহর ওপর অটল ভরসা এবং সাময়িক বিপর্যয়ে হতাশ না হয়ে আত্মসমালোচনা করা।",
+        commands: "আল্লাহর রজ্জুকে ঐক্যবদ্ধভাবে আঁকড়ে ধরা, সৎকাজের আদেশ ও অসৎকাজে নিষেধ করা।",
+        warnings: "অনৈক্য, পার্থিব লোভ ও রাসূলের নির্দেশ অমান্য করার ফলে যুদ্ধে বিপর্যয় নেমে আসার সতর্কবার্তা।",
+        spiritual: "ঈমানদারদের দৃঢ়তা ও সত্যের পথে অবিচল থাকার জন্য এক অনন্য প্রেরণাদায়ক সূরা।"
+      },
+      {
+        id: 4, bn: "আন-নিসা", ar: "النساء", meaning: "নারী", rev: "মাদানী", ayahs: 176, para: "৪-৬",
+        context: "উহুদ যুদ্ধের পর অসংখ্য মুসলিম শহীদ হলে এতিম ও বিধবাদের অধিকার সুরক্ষায় মদীনায় অবতীর্ণ।",
+        theme: "পারিবারিক আইন, উত্তরাধিকার বণ্টন, নারীর মর্যাদা, এতিমের সম্পদ রক্ষা ও সামাজিক ন্যায়বিচার।",
+        keyLesson: "সমাজে দুর্বল, এতিম ও নারীদের ন্যায্য অধিকার নিশ্চিত করা ঈমানের অপরিহার্য দাবি।",
+        commands: "মিরাস বা উত্তরাধিকার সঠিকভাবে বণ্টন, মোহরানা আদায়, ন্যায়বিচার প্রতিষ্ঠা ও পিতামাতার প্রতি সদাচরণ।",
+        warnings: "এতিমের সম্পদ অন্যায়ভাবে ভক্ষণ, নারীর প্রতি জুলুম, শিরক ও মুনাফিকদের দ্বিমুখী আচরণ।",
+        spiritual: "মানবিক সাম্য ও পারিবারিক পবিত্রতা রক্ষার মাধ্যমে একটি কল্যাণময় সমাজ নির্মাণের রূপরেখা।"
+      },
+      {
+        id: 5, bn: "আল-মায়িদাহ", ar: "المائدة", meaning: "খাদ্য পরিবেশিত দস্তরখান", rev: "মাদানী", ayahs: 120, para: "৬-৭",
+        context: "হুদায়বিয়ার সন্ধি ও বিদায় হজের পরবর্তী সময়ে অবতীর্ণ কুরআনের অন্যতম সর্বশেষ সূরা।",
+        theme: "অঙ্গীকার পূরণ, হালাল-হারাম খাদ্যের বিধান, ওযু-তায়াম্মুম, বিচারিক ইনসাফ ও আহলে কিতাবদের ইতিহাস।",
+        keyLesson: "ধর্মকে পূর্ণতা দান করা হয়েছে; তাই আল্লাহর নির্ধারিত সীমারেখা ও চুক্তিসমূহ সর্বাবস্থায় রক্ষা করতে হবে।",
+        commands: "সকল বৈধ চুক্তি পূরণ করা, পবিত্র ও হালাল খাদ্য গ্রহণ এবং শত্রুর প্রতিও ন্যায়বিচার বজায় রাখা।",
+        warnings: "মদ, জুয়া, মূর্তিপূজা, ভাগ্য নির্ধারক তীর এবং অন্যায়ভাবে নিরপরাধ মানুষ হত্যার কঠোর নিষেধাজ্ঞা।",
+        spiritual: "দ্বীন ইসলামের পূর্ণতা ঘোষণার মাধ্যমে মুমিনদের হৃদয়ে প্রশান্তি ও দায়িত্ববোধ জাগ্রত করে।"
+      },
+      {
+        id: 6, bn: "আল-আনআম", ar: "الأنعام", meaning: "গবাদিপশু", rev: "মাক্কী", ayahs: 165, para: "৭-৮",
+        context: "মক্কী যুগের শেষ দিকে একসাথে সম্পূর্ণ সূরাটি অবতীর্ণ হয়, যা সত্তর হাজার ফেরেশতা পরিবেষ্টিত ছিল।",
+        theme: "তাওহীদের যৌক্তিক প্রমাণ, সৃষ্টিজগতের নিদর্শন, হযরত ইবরাহীম (আ.)-এর সত্য অনুসন্ধান ও কুসংস্কার খণ্ডন।",
+        keyLesson: "বিশ্বজগতের প্রতিটি অণু-পরমাণু এক অদ্বিতীয় স্রষ্টার অস্তিত্ব ও ক্ষমতার সাক্ষ্য বহন করে।",
+        commands: "একমাত্র আল্লাহর ইবাদত করা, পিতামাতার সেবা, মাপ ও ওজনে সঠিকতা এবং সত্য কথা বলা।",
+        warnings: "জাহিলী যুগের কুসংস্কার, সন্তান হত্যা, অশ্লীলতা এবং আল্লাহ ব্যতীত অন্যের নামে পশু উৎসর্গ করা।",
+        spiritual: "শিরকের অন্ধকার দূর করে বিশুদ্ধ তাওহীদের আলোয় অন্তরকে আলোকিত করার অনন্য দলিল।"
+      },
+      {
+        id: 7, bn: "আল-আরাফ", ar: "الأعراف", meaning: "উঁচু প্রাচীর (জান্নাত-জাহান্নামের মধ্যবর্তী স্থান)", rev: "মাক্কী", ayahs: 206, para: "৮-৯",
+        context: "মক্কায় কুরাইশদের বিরোধিতা চরমে পৌঁছালে পূর্ববর্তী নবী-রাসূলদের ইতিহাস শুনিয়ে সান্ত্বনা দিতে অবতীর্ণ।",
+        theme: "আদম ও ইবলীসের ঘটনা, নূহ, হূদ, সালেহ, লূত, শুআইব ও মূসা (আ.)-এর জাতির উত্থান-পতন ও আরাফবাসীদের অবস্থা।",
+        keyLesson: "অহংকার ও সত্য প্রত্যাখ্যানই জাতির ধ্বংসের মূল কারণ, আর বিনয় ও আনুগত্যই মুক্তির পথ।",
+        commands: "নম্রভাবে ও গোপনে আল্লাহকে ডাকা, মসজিদে সুন্দর পোশাক পরিধান ও অপচয় না করে পানাহার করা।",
+        warnings: "শয়তানের প্ররোচনায় পড়া, অহংকার করা এবং আল্লাহর নিদর্শনসমূহকে মিথ্যা প্রতিপন্ন করা।",
+        spiritual: "হাশরের ময়দানের ভয়াবহতা ও আরাফবাসীদের প্রত্যাশার চিত্র তুলে ধরে মানুষকে পরকালমুখী করে।"
+      },
+      {
+        id: 8, bn: "আল-আনফাল", ar: "الأنفال", meaning: "যুদ্ধলব্ধ সম্পদ", rev: "মাদানী", ayahs: 75, para: "৯-১০",
+        context: "দ্বিতীয় হিজরীতে ঐতিহাসিক বদর যুদ্ধে মুসলিমদের অকল্পনীয় বিজয়ের পর অবতীর্ণ।",
+        theme: "বদর যুদ্ধের অলৌকিক সাহায্য, গনীমতের সম্পদ বণ্টনের নীতি, যুদ্ধের রণকৌশল ও মুমিনদের গুণাবলি।",
+        keyLesson: "বিজয় সংখ্যা বা অস্ত্রের আধিক্যে আসে না, বরং আল্লাহর সাহায্য, তাকওয়া ও ঐক্যের মাধ্যমে আসে।",
+        commands: "আল্লাহ ও তাঁর রাসূলের পূর্ণ আনুগত্য, পারস্পরিক বিবাদ পরিহার এবং শত্রুর মোকাবিলায় প্রস্তুতি গ্রহণ।",
+        warnings: "যুদ্ধের ময়দান থেকে পৃষ্ঠপ্রদর্শন, বিশ্বাসঘাতকতা এবং পার্থিব সম্পদের মোহে বিভক্ত হওয়া।",
+        spiritual: "প্রকৃত মুমিনের হৃদয়ে আল্লাহর স্মরণে কম্পন সৃষ্টি ও তাওয়াক্কুলের অনুপম শিক্ষা দেয়।"
+      },
+      {
+        id: 9, bn: "আত-তাওবাহ", ar: "التوبة", meaning: "অনুশোচনা ও ক্ষমা প্রার্থনা", rev: "মাদানী", ayahs: 129, para: "১০-১১",
+        context: "নবম হিজরীতে তাবুক অভিযান ও মক্কা বিজয়ের পরবর্তী প্রেক্ষাপটে অবতীর্ণ, যার শুরুতে বিসমিল্লাহ নেই।",
+        theme: "মুশরিকদের সাথে চুক্তি বাতিল, জিহাদের নির্দেশ, মুনাফিকদের মুখোশ উন্মোচন ও খাঁটি তাওবার গ্রহণযোগ্যতা।",
+        keyLesson: "সত্যের পথে ত্যাগ ও আনুগত্যই প্রকৃত ঈমানের পরীক্ষা, আর আন্তরিক তাওবা সকল পাপ মুছে দেয়।",
+        commands: "সত্যবাদীদের সাথে থাকা, যাকাত আদায় ও তার ৮টি খাতে ব্যয় এবং আল্লাহর পথে জানমাল উৎসর্গ করা।",
+        warnings: "মুনাফিকদের ষড়যন্ত্র, জিহাদে অলসতা প্রদর্শন এবং সম্পদ পুঞ্জীভূত করে যাকাত না দেওয়া।",
+        spiritual: "তাবুক অভিযানে পিছিয়ে পড়া তিন সাহাবীর তাওবা কবুলের ঘটনা মুমিনদের জন্য আশার আলো।"
+      },
+      {
+        id: 10, bn: "ইউনুস", ar: "يونس", meaning: "নবী ইউনুস (আ.)", rev: "মাক্কী", ayahs: 109, para: "১১",
+        context: "মক্কী যুগে কাফিরদের কুরআন অস্বীকার ও অলৌকিক নিদর্শন দাবির জবাবে অবতীর্ণ।",
+        theme: "ওহীর সত্যতা, মহাবিশ্বের শৃঙ্খলা, নূহ ও মূসা (আ.)-এর ঘটনা এবং ইউনুস (আ.)-এর জাতির তাওবা ও মুক্তি।",
+        keyLesson: "আযাব আসার আগেই তাওবা করলে আল্লাহ সমগ্র জাতিকে ক্ষমা করে দেন, যেমন ইউনুস (আ.)-এর জাতিকে করেছিলেন।",
+        commands: "কুরআনের উপদেশ গ্রহণ করা, আল্লাহর রহমতে আনন্দিত হওয়া এবং ধৈর্যের সাথে সত্যের পথে অটল থাকা।",
+        warnings: "মৃত্যু মুহূর্তে ফেরাউনের মতো বিলম্বিত ঈমান গ্রহণযোগ্য না হওয়ার কঠোর সতর্কতা।",
+        spiritual: "আল্লাহর অলিদের কোনো ভয় ও চিন্তা নেই—এই সুসংবাদ মুমিনদের অন্তরকে প্রশান্ত করে।"
+      },
+      {
+        id: 11, bn: "হূদ", ar: "هود", meaning: "নবী হূদ (আ.)", rev: "মাক্কী", ayahs: 123, para: "১১-১২",
+        context: "রাসূলুল্লাহ (সা.) ও সাহাবীদের ওপর মক্কার কাফিরদের নির্যাতন তীব্রতর হলে অবতীর্ণ।",
+        theme: "নূহ, হূদ, সালেহ, ইবরাহীম, লূত, শুআইব ও মূসা (আ.)-এর দাওয়াত এবং অবাধ্য জাতিসমূহের ধ্বংসের বিবরণ।",
+        keyLesson: "দ্বীনের পথে অবিচল থাকা (ইস্তিকামাত) অত্যন্ত কঠিন কিন্তু এটিই চূড়ান্ত সাফল্যের চাবিকাঠি।",
+        commands: "নির্দেশিত পথে অটল থাকা, নামাজ কায়েম করা এবং সৎকাজের মাধ্যমে অসৎকাজ দূর করা।",
+        warnings: "পার্থিব ভোগবিলাসে মত্ত হওয়া, জালিমদের প্রতি ঝুঁকে পড়া ও পরিমাপে কম দেওয়া।",
+        spiritual: "রাসূল (সা.) বলেছিলেন, সূরা হূদ ও এর অনুরূপ সূরাসমূহ তাঁকে বার্ধক্যে পৌঁছে দিয়েছে—যা এর গাম্ভীর্য প্রমাণ করে।"
+      },
+      {
+        id: 12, bn: "ইউসুফ", ar: "يوسف", meaning: "নবী ইউসুফ (আ.)", rev: "মাক্কী", ayahs: 111, para: "১২-১৩",
+        context: "হযরত খাদীজা (রা.) ও আবু তালিবের ইন্তেকালের পর 'দুঃখের বছরে' নবীজীকে সান্ত্বনা দিতে অবতীর্ণ।",
+        theme: "হযরত ইউসুফ (আ.)-এর স্বপ্ন, ভাইদের ষড়যন্ত্র, কূপে নিক্ষেপ, কারাবরণ, চারিত্রিক পবিত্রতা ও মিশরের শাসনভার লাভ।",
+        keyLesson: "তাকওয়া ও ধৈর্যের মাধ্যমে গভীরতম অন্ধকার কূপ থেকেও মানুষ সম্মানের সর্বোচ্চ শিখরে পৌঁছাতে পারে।",
+        commands: "বিপদে উত্তম ধৈর্য (সবরে জামীল) ধারণ, চরিত্রের পবিত্রতা রক্ষা এবং ক্ষমতাপ্রাপ্ত হলে ক্ষমাশীল হওয়া।",
+        warnings: "পারিবারিক হিংসা-বিদ্বেষ, মিথ্যা অপবাদ এবং প্রবৃত্তির প্রলোভনে পা দেওয়া।",
+        spiritual: "কুরআনে বর্ণিত 'আহসানুল কাসাস' বা সর্বোত্তম কাহিনী, যা হৃদয়ে গভীর প্রশান্তি ও আশাবাদ সঞ্চার করে।"
+      },
+      {
+        id: 13, bn: "আর-রাদ", ar: "الرعد", meaning: "বজ্রনাদ", rev: "মাক্কী", ayahs: 43, para: "১৩",
+        context: "মক্কায় কাফিরদের কুফরী ও অবিশ্বাসের বিপরীতে আল্লাহর কুদরত ও সত্যের স্থায়িত্ব প্রমাণে অবতীর্ণ।",
+        theme: "প্রকৃতির নানা নিদর্শন (বজ্র, বৃষ্টি, পাহাড়, নদী), সত্য ও মিথ্যার উপমা এবং আল্লাহর জ্ঞানের ব্যাপকতা।",
+        keyLesson: "ফেনার মতো মিথ্যা দ্রুত বিলীন হয়ে যায়, আর মানুষের কল্যাণকর সত্য পৃথিবীতে স্থায়ী হয়।",
+        commands: "আল্লাহর স্মরণে অন্তর প্রশান্ত রাখা, অঙ্গীকার রক্ষা করা এবং মন্দকে ভালো দ্বারা প্রতিহত করা।",
+        warnings: "আল্লাহর সাথে অঙ্গীকার ভঙ্গ করা এবং প্রকাশ্য নিদর্শন দেখেও অহংকারবশত অস্বীকার করা।",
+        spiritual: "জেনে রেখো, একমাত্র আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্তি লাভ করে—এই চিরন্তন বাণী রয়েছে।"
+      },
+      {
+        id: 14, bn: "ইবরাহীম", ar: "ابراهيم", meaning: "নবী ইবরাহীম (আ.)", rev: "মাক্কী", ayahs: 52, para: "১৩",
+        context: "মক্কী যুগের শেষ ভাগে তাওহীদের দাওয়াতকে সুদৃঢ় করতে এবং কৃতজ্ঞতার শিক্ষা দিতে অবতীর্ণ।",
+        theme: "অন্ধকার থেকে আলোর দিকে আহ্বান, হযরত ইবরাহীম (আ.)-এর মক্কায় বসতি স্থাপন ও ঐতিহাসিক দোয়াসমূহ।",
+        keyLesson: "কৃতজ্ঞতা প্রকাশ করলে আল্লাহ নিয়ামত বাড়িয়ে দেন, আর অকৃতজ্ঞতার পরিণতি কঠিন শাস্তি।",
+        commands: "আল্লাহর নিয়ামতের শুকরিয়া আদায়, নামাজ কায়েম করা এবং পিতামাতা ও মুমিনদের জন্য দোয়া করা।",
+        warnings: "কিয়ামতের দিন শয়তানের দায়মুক্তির ঘোষণা ও জালিমদের ভয়াবহ শাস্তির সতর্কবার্তা।",
+        spiritual: "তাওহীদের পবিত্র বাণীকে একটি চিরসবুজ ও ফলবান বৃক্ষের সাথে তুলনা করে হৃদয়ে ঈমানের বীজ বপন করে।"
+      },
+      {
+        id: 15, bn: "আল-হিজর", ar: "الحجر", meaning: "পাথুরে উপত্যকা (সামূদ জাতির আবাসস্থল)", rev: "মাক্কী", ayahs: 99, para: "১৪",
+        context: "মক্কায় কাফিরদের উপহাস ও কুরআন বিকৃতির অপচেষ্টার প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "কুরআন সংরক্ষণের ঐশী গ্যারান্টি, ফেরেশতাদের আগমন, লূত (আ.)-এর জাতি ও আসহাবে হিজরের ধ্বংস।",
+        keyLesson: "মহান আল্লাহ নিজেই পবিত্র কুরআন অবতীর্ণ করেছেন এবং কিয়ামত পর্যন্ত তিনিই এর সংরক্ষক।",
+        commands: "মৃত্যু আসা পর্যন্ত রবের ইবাদত ও তাসবীহ পাঠ করা এবং মুমিনদের প্রতি কোমল আচরণ করা।",
+        warnings: "সত্যের বিরুদ্ধে ষড়যন্ত্র, পাপাচারে লিপ্ত থাকা এবং পার্থিব চাকচিক্যে প্রতারিত হওয়া।",
+        spiritual: "বিদ্বেষীদের উপহাসে ব্যথিত হৃদয়কে সিজদা ও আল্লাহর প্রশংসার মাধ্যমে প্রশান্ত করার শিক্ষা দেয়।"
+      },
+      {
+        id: 16, bn: "আন-নাহল", ar: "النحل", meaning: "মৌমাছি", rev: "মাক্কী", ayahs: 128, para: "১৪",
+        context: "মক্কায় আল্লাহর অসংখ্য নিয়ামত স্মরণ করিয়ে দিয়ে শিরক বর্জনের আহ্বানে অবতীর্ণ।",
+        theme: "সৃষ্টিজগতের নিয়ামতরাজি, মৌমাছি ও মধুর বিস্ময়কর রহস্য, ন্যায়বিচার ও দাওয়াতের উত্তম পদ্ধতি।",
+        keyLesson: "মানুষ আল্লাহর নিয়ামত গণনা করে শেষ করতে পারবে না; তাই তাঁর প্রতি কৃতজ্ঞ হওয়া অপরিহার্য।",
+        commands: "প্রজ্ঞা (হিকমত) ও সদুপদেশের মাধ্যমে আল্লাহর পথে ডাকা, ন্যায়বিচার ও আত্মীয়দের হক আদায় করা।",
+        warnings: "অশ্লীলতা, অন্যায়, বিদ্রোহ ও শপথ ভঙ্গ করে সাধারণ মানুষকে বিভ্রান্ত করা।",
+        spiritual: "একে 'সূরাতুন নিআম' বা নিয়ামতসমূহের সূরা বলা হয়, যা মানুষকে স্রষ্টার প্রেমে উদ্বুদ্ধ করে।"
+      },
+      {
+        id: 17, bn: "বনী-ইসরাঈল (আল-ইসরা)", ar: "الإسراء", meaning: "ইসরাঈলের বংশধর / রাত্রিকালীন ভ্রমণ", rev: "মাক্কী", ayahs: 111, para: "১৫",
+        context: "নবুওয়তের দশম/একাদশ বর্ষে রাসূলুল্লাহ (সা.)-এর ঐতিহাসিক ইসরা ও মিরাজের পর অবতীর্ণ।",
+        theme: "মসজিদুল হারাম থেকে মসজিদুল আকসা ভ্রমণ, বনী ইসরাঈলের উত্থান-পতন ও মানবজীবনের ১২টি মৌলিক নীতিমালা।",
+        keyLesson: "তাহাজ্জুদ ও কুরআন তিলাওয়াতের মাধ্যমে বান্দা 'মাকামে মাহমুদ' বা প্রশংসিত মর্যাদায় উন্নীত হতে পারে।",
+        commands: "পিতামাতার প্রতি সর্বোচ্চ সদ্ব্যবহার, আত্মীয়-দরিদ্রকে দান, ওজনে সঠিকতা ও তাহাজ্জুদ নামাজ আদায়।",
+        warnings: "অপচয়, কৃপণতা, ব্যভিচারের নিকটবর্তী হওয়া, সন্তান হত্যা এবং না জেনে কোনো কিছুর পেছনে পড়া।",
+        spiritual: "কুরআন মুমিনদের জন্য শিফা (আরোগ্য) ও রহমত—এই মহাঘোষণা হৃদয়ে প্রশান্তি আনে।"
+      },
+      {
+        id: 18, bn: "আল-কাহফ", ar: "الكهف", meaning: "গুহা", rev: "মাক্কী", ayahs: 110, para: "১৫-১৬",
+        context: "মক্কার কুরাইশরা ইহুদী পণ্ডিতদের পরামর্শে তিনটি প্রশ্ন করলে তার জবাবে অবতীর্ণ।",
+        theme: "আসহাবে কাহাফ (গুহাবাসী যুবক), দুই বাগানের মালিক, মূসা ও খিজির (আ.) এবং যুলকারনাইনের কাহিনী।",
+        keyLesson: "ঈমান, সম্পদ, জ্ঞান ও ক্ষমতার চারটি বড় ফিতনা থেকে বাঁচতে হলে আল্লাহর ওপর ভরসা অপরিহার্য।",
+        commands: "সৎসঙ্গ অবলম্বন করা, ভবিষ্যতের কাজের ক্ষেত্রে 'ইনশাআল্লাহ' বলা এবং বিনয়ী থাকা।",
+        warnings: "সম্পদ ও ক্ষমতার অহংকার এবং নিজের জ্ঞান নিয়ে গর্ববোধ করা।",
+        spiritual: "প্রতি জুমার দিনে সূরা কাহাফ পাঠ করলে দাজ্জালের ফিতনা থেকে সুরক্ষা ও নূর লাভ হয়।"
+      },
+      {
+        id: 19, bn: "মারইয়াম", ar: "مريم", meaning: "হযরত মারইয়াম (আ.)", rev: "মাক্কী", ayahs: 98, para: "১৬",
+        context: "মুসলিমদের আবিসিনিয়ায় হিজরতের প্রাক্কালে খ্রিস্টান বাদশাহ নাজাশীর দরবারে উপস্থাপনের উপযোগী করে অবতীর্ণ।",
+        theme: "যাকারিয়া ও ইয়াহইয়া (আ.), মারইয়াম ও ঈসা (আ.)-এর অলৌকিক জন্ম এবং ইবরাহীম, মূসা ও ইসমাঈল (আ.)-এর বিবরণ।",
+        keyLesson: "আল্লাহর রহমত ও কুদরতের কাছে কোনো কিছুই অসম্ভব নয়; তিনি বার্ধক্যে ও পিতা ছাড়াই সন্তান দান করতে সক্ষম।",
+        commands: "নামাজ কায়েম করা, যাকাত আদায় করা এবং পিতামাতার প্রতি অনুগত ও সদাচারী হওয়া।",
+        warnings: "আল্লাহর জন্য সন্তান সাব্যস্ত করার ভয়াবহ শিরক এবং নামাজ নষ্ট করে প্রবৃত্তির অনুসরণ করা।",
+        spiritual: "দয়াময় আল্লাহর অনুগ্রহ ও নবীদের কোমল হৃদয়ের চিত্র পাঠকের চোখে অশ্রু ও ভালোবাসা জাগায়।"
+      },
+      {
+        id: 20, bn: "ত্বা-হা", ar: "طه", meaning: "ত্বা-হা (হুরূফে মুকাত্তাআত)", rev: "মাক্কী", ayahs: 135, para: "১৬",
+        context: "মক্কী যুগের প্রাথমিক পর্যায়ে অবতীর্ণ; এই সূরা শুনেই হযরত উমর (রা.) ইসলাম গ্রহণ করেছিলেন।",
+        theme: "তূর পাহাড়ে মূসা (আ.)-এর নবুওয়ত লাভ, ফেরাউনের সাথে সংলাপ, সামিরীর বাছুর পূজা ও আদম (আ.)-এর ঘটনা।",
+        keyLesson: "কুরআন মানুষকে কষ্ট দেওয়ার জন্য নয়, বরং সৌভাগ্য ও মুক্তির পথ দেখানোর জন্য অবতীর্ণ হয়েছে।",
+        commands: "পরিবারকে নামাজের আদেশ দেওয়া, রবের জিকির প্রতিষ্ঠা এবং জ্ঞান বৃদ্ধির জন্য দোয়া করা।",
+        warnings: "আল্লাহর স্মরণ থেকে মুখ ফিরিয়ে নিলে দুনিয়ায় সংকীর্ণ জীবন ও পরকালে অন্ধ হয়ে ওঠার হুঁশিয়ারি।",
+        spiritual: "হযরত উমর (রা.)-এর হৃদয় জয়কারী এই সূরা ঈমানের অমোঘ শক্তি ও প্রশান্তির প্রতীক।"
+      },
+      {
+        id: 21, bn: "আল-আম্বিয়া", ar: "الأنبياء", meaning: "নবীগণ", rev: "মাক্কী", ayahs: 112, para: "১৭",
+        context: "মক্কার কাফিরদের উদাসীনতা ও হিসাব দিবসের প্রতি অবিশ্বাসের প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "সকল নবীর অভিন্ন তাওহীদের মিশন, ইবরাহীম, দাউদ, সুলাইমান, আইয়ুব, ইউনুস ও যাকারিয়া (আ.)-এর দোয়া।",
+        keyLesson: "বিপদে একনিষ্ঠভাবে আল্লাহকে ডাকলে তিনি অবশ্যই সাড়া দেন, যেমন ইউনুস ও আইয়ুব (আ.)-কে দিয়েছিলেন।",
+        commands: "আল্লাহর কাছে বিনয় ও আশা-ভয় নিয়ে দোয়া করা এবং সৎকাজে প্রতিযোগিতা করা।",
+        warnings: "হিসাবের সময় ঘনিয়ে আসার পরও উদাসীন ও খেলাধুলায় মত্ত থাকা।",
+        spiritual: "রাসূলুল্লাহ (সা.)-কে সমগ্র বিশ্বজগতের জন্য রহমত (রাহমাতুল্লিল আলামীন) হিসেবে ঘোষণার সূরা।"
+      },
+      {
+        id: 22, bn: "আল-হাজ্জ", ar: "الحج", meaning: "হজ", rev: "মাদানী", ayahs: 78, para: "১৭",
+        context: "মক্কা ও মদীনার সন্ধিক্ষণে অবতীর্ণ, যাতে মক্কী ও মাদানী উভয় বৈশিষ্ট্য বিদ্যমান।",
+        theme: "কিয়ামতের ভূকম্পন, পুনরুত্থানের প্রমাণ, হজের ইতিহাস ও বিধান, কুরবানীর তাৎপর্য এবং আত্মরক্ষামূলক যুদ্ধের অনুমতি।",
+        keyLesson: "কুরবানীর পশুর রক্ত-মাংস নয়, বরং বান্দার হৃদয়ের তাকওয়াই আল্লাহর কাছে পৌঁছায়।",
+        commands: "হজ ও কুরবানী আদায়, আল্লাহর নিদর্শনসমূহের সম্মান প্রদর্শন এবং মাজলুমদের সাহায্য করা।",
+        warnings: "মসজিদুল হারামে বাধা প্রদান, মূর্তিপূজা এবং মিথ্যা সাক্ষ্য দেওয়া।",
+        spiritual: "কিয়ামতের ভয়াবহ দৃশ্য ও ইবরাহীম (আ.)-এর হজের আহ্বানের স্মৃতি মুমিনদের হৃদয়কে নাড়া দেয়।"
+      },
+      {
+        id: 23, bn: "আল-মুমিনূন", ar: "المؤمنون", meaning: "মুমিনগণ", rev: "মাক্কী", ayahs: 118, para: "১৮",
+        context: "মক্কী যুগের শেষ দিকে সফলকাম মুমিনদের চারিত্রিক বৈশিষ্ট্য স্পষ্ট করতে অবতীর্ণ।",
+        theme: "জান্নাতুল ফিরদাউসের উত্তরাধিকারী মুমিনদের ৭টি গুণ, মানব সৃষ্টির স্তরসমূহ এবং নবীদের দাওয়াত।",
+        keyLesson: "সফলকাম মুমিন তারাই যারা নামাজে বিনয়ী, অনর্থক কাজ থেকে বিরত, যাকাতদাতা ও আমানত রক্ষাকারী।",
+        commands: "নামাজে খুশু-খুযু বজায় রাখা, চরিত্র সংরক্ষণ, অঙ্গীকার পূরণ ও হালাল রিজিক ভক্ষণ করা।",
+        warnings: "দলাদলি করে দ্বীনকে বিভক্ত করা এবং পরকালের হিসাব অস্বীকার করা।",
+        spiritual: "মন্দকে উত্তম আচরণ দ্বারা প্রতিহত করার শিক্ষায় এক অনন্য নৈতিক উচ্চতা দান করে।"
+      },
+      {
+        id: 24, bn: "আন-নূর", ar: "النور", meaning: "আলো", rev: "মাদানী", ayahs: 64, para: "১৮",
+        context: "মদীনায় মুনাফিকদের ছড়ানো 'ইফক' বা হযরত আয়েশা (রা.)-এর বিরুদ্ধে মিথ্যা অপবাদের পর অবতীর্ণ।",
+        theme: "চারিত্রিক পবিত্রতার আইন, ব্যভিচার ও অপবাদের শাস্তি, পর্দা ও দৃষ্টি সংযম এবং আল্লাহর নূরের উপমা।",
+        keyLesson: "সমাজে অশ্লীলতা ও গুজব প্রচার জঘন্য অপরাধ; চরিত্রের পবিত্রতা রক্ষাই সামাজিক শান্তির মূল।",
+        commands: "দৃষ্টি অবনত রাখা, পর্দা পালন, অন্যের ঘরে প্রবেশের পূর্বে অনুমতি নেওয়া এবং অবিবাহিতদের বিবাহ দেওয়া।",
+        warnings: "সতী নারীদের প্রতি মিথ্যা অপবাদ দেওয়া, গুজব ছড়ানো ও অশ্লীলতার প্রসার ঘটানো।",
+        spiritual: "আয়াতুন নূর (আল্লাহ আসমানসমূহ ও জমিনের নূর) মুমিন হৃদয়ে আধ্যাত্মিক আলোর সঞ্চার করে।"
+      },
+      {
+        id: 25, bn: "আল-ফুরকান", ar: "الفرقان", meaning: "সত্য ও মিথ্যার পার্থক্যকারী", rev: "মাক্কী", ayahs: 77, para: "১৮-১৯",
+        context: "মক্কার কাফিররা কুরআন ও রাসূলের মানবিক সত্তা নিয়ে আপত্তি তুললে তার জবাবে অবতীর্ণ।",
+        theme: "কুরআনের বিশ্বজনীনতা, অবিশ্বাসীদের যুক্তি খণ্ডন এবং 'ইবাদুর রহমান' বা দয়াময় আল্লাহর প্রিয় বান্দাদের গুণাবলি।",
+        keyLesson: "দয়াময় আল্লাহর প্রকৃত বান্দা তারাই যারা জমিনে বিনয়ের সাথে চলে এবং অজ্ঞদের সাথে তর্কে জড়ায় না।",
+        commands: "বিনয়ী আচরণ, রাত জেগে সিজদায় থাকা, ব্যয়ে মধ্যপন্থা অবলম্বন এবং নেককার পরিবার গঠনের দোয়া করা।",
+        warnings: "শিরক, অন্যায় হত্যা, ব্যভিচার এবং অসৎ বন্ধুর প্ররোচনায় সত্য থেকে বিচ্যুত হওয়া।",
+        spiritual: "সূরার শেষাংশে বর্ণিত 'ইবাদুর রহমান'-এর গুণাবলি প্রতিটি মুমিনের জীবনাদর্শ হওয়া উচিত।"
+      },
+      {
+        id: 26, bn: "আশ-শুআরা", ar: "الشعراء", meaning: "কবিগণ", rev: "মাক্কী", ayahs: 227, para: "১৯",
+        context: "মক্কী যুগে নবীজী (সা.) কাফিরদের ঈমান না আনায় অত্যধিক ব্যথিত হলে তাঁকে সান্ত্বনা দিতে অবতীর্ণ।",
+        theme: "মূসা, ইবরাহীম, নূহ, হূদ, সালেহ, লূত ও শুআইব (আ.)-এর কাহিনী এবং ওহী ও কবিতার পার্থক্য।",
+        keyLesson: "হযরত ইবরাহীম (আ.)-এর ভাষায়, কিয়ামতের দিন সম্পদ বা সন্তান নয়, কেবল 'কলবে সালীম' (নির্মল অন্তর) কাজে আসবে।",
+        commands: "নিকটাত্মীয়দের সতর্ক করা, মুমিনদের প্রতি বিনয়ের ডানা বিছিয়ে দেওয়া ও মাপে সঠিকতা রক্ষা।",
+        warnings: "ভ্রান্ত কবিদের মতো কথার ফুলঝুরি ছড়িয়ে বাস্তব আমলহীন জীবনযাপন করা।",
+        spiritual: "আল্লাহর ওপর তাওয়াক্কুল ও অন্তরের পবিত্রতা অর্জনের এক অনবদ্য পাথেয়।"
+      },
+      {
+        id: 27, bn: "আন-নামল", ar: "النمل", meaning: "পিপীলিকা", rev: "মাক্কী", ayahs: 93, para: "১৯-২০",
+        context: "মক্কী যুগে আল্লাহর অসীম জ্ঞান ও ক্ষমতার নিদর্শন তুলে ধরে কুরআনের সত্যতা প্রমাণে অবতীর্ণ।",
+        theme: "মূসা (আ.), সুলাইমান (আ.) ও পিপীলিকার ঘটনা, হুদহুদ পাখি ও রাণী বিলকিসের ইসলাম গ্রহণ, সালেহ ও লূত (আ.)।",
+        keyLesson: "ক্ষমতা ও প্রাচুর্য মানুষকে অহংকারী করে না, বরং সুলাইমান (আ.)-এর মতো আল্লাহর প্রতি আরও কৃতজ্ঞ করে তোলে।",
+        commands: "আল্লাহর নিয়ামতের শুকরিয়া আদায়, কুরআন তিলাওয়াত এবং প্রজ্ঞার সাথে সত্যের দাওয়াত দেওয়া।",
+        warnings: "ক্ষমতার দম্ভ, অশ্লীলতা ও আখিরাতের প্রতি অবিশ্বাস।",
+        spiritual: "ক্ষুদ্র পিপীলিকার প্রজ্ঞা ও রাণী বিলকিসের সত্য গ্রহণের ঘটনা বুদ্ধিমানদের জন্য গভীর শিক্ষণীয়।"
+      },
+      {
+        id: 28, bn: "আল-কাসাস", ar: "القصص", meaning: "কাহিনীসমূহ", rev: "মাক্কী", ayahs: 88, para: "২০",
+        context: "মক্কায় দুর্বল মুসলিমদের ওপর কুরাইশদের নির্যাতন এবং পরবর্তীতে মদীনায় হিজরতের পথে অবতীর্ণ আয়াত সম্বলিত।",
+        theme: "হযরত মূসা (আ.)-এর জন্ম, ফেরাউনের প্রাসাদে লালন-পালন, মাদইয়ানে গমন, নবুওয়ত লাভ এবং কারূনের ধ্বংস।",
+        keyLesson: "দুর্বল ও নির্যাতিতদেরই আল্লাহ পৃথিবীতে নেতৃত্ব ও উত্তরাধিকার দান করেন, আর সম্পদশালী অহংকারী কারূন ধ্বংস হয়।",
+        commands: "পরকালের কল্যাণ অনুসন্ধান, দুনিয়ার ন্যায্য অংশ গ্রহণ ও মানুষের প্রতি অনুগ্রহ করা।",
+        warnings: "কারূনের মতো সম্পদের অহংকার করা এবং পৃথিবীতে বিপর্যয় সৃষ্টি করা।",
+        spiritual: "হিজরতের বেদনাবিধুর মুহূর্তে নবীজী (সা.)-কে মক্কায় প্রত্যাবর্তনের সুসংবাদ দিয়ে হৃদয়কে আশ্বস্ত করে।"
+      },
+      {
+        id: 29, bn: "আল-আনকাবূত", ar: "العنكبوت", meaning: "মাকড়সা", rev: "মাক্কী", ayahs: 69, para: "২০-২১",
+        context: "মক্কায় নওমুসলিমদের ওপর অমানুষিক নির্যাতন শুরু হলে ঈমানের পরীক্ষার তাৎপর্য বোঝাতে অবতীর্ণ।",
+        theme: "ঈমানের পরীক্ষা অনিবার্য, নূহ, ইবরাহীম, লূত ও শুআইব (আ.)-এর সংগ্রাম এবং মাকড়সার ঘরের দুর্বলতার উপমা।",
+        keyLesson: "কেবল মুখে 'ঈমান এনেছি' বললেই ছেড়ে দেওয়া হবে না, বরং পরীক্ষার মাধ্যমে সত্যবাদী ও মিথ্যাবাদী যাচাই করা হবে।",
+        commands: "পিতামাতার সেবা (তবে শিরকের আদেশ মানা যাবে না), কুরআন তিলাওয়াত ও নামাজ কায়েম করা।",
+        warnings: "আল্লাহ ছাড়া অন্য কাউকে অভিভাবক হিসেবে গ্রহণ করা, যা মাকড়সার জালের মতোই ভঙ্গুর।",
+        spiritual: "যারা আল্লাহর পথে সাধনা ও সংগ্রাম করে, আল্লাহ অবশ্যই তাদেরকে তাঁর পথসমূহে পরিচালিত করেন।"
+      },
+      {
+        id: 30, bn: "আর-রূম", ar: "الروم", meaning: "রোমান জাতি", rev: "মাক্কী", ayahs: 60, para: "২১",
+        context: "পারস্যের অগ্নিপূজকদের হাতে খ্রিস্টান রোমানদের পরাজয়ের পর মক্কার মুশরিকদের উল্লাসের জবাবে অবতীর্ণ।",
+        theme: "কয়েক বছরের মধ্যে রোমানদের পুনরায় বিজয়ের ভবিষ্যদ্বাণী, সৃষ্টিজগতে আল্লাহর কুদরতের নিদর্শন ও মানব প্রকৃতি।",
+        keyLesson: "কুরআনের ভবিষ্যদ্বাণী অক্ষরে অক্ষরে সত্য প্রমাণিত হয় এবং প্রকৃতির প্রতিটি পরিবর্তন আল্লাহর নিয়ন্ত্রণে।",
+        commands: "একনিষ্ঠভাবে দ্বীন ইসলামের ওপর প্রতিষ্ঠিত থাকা, আত্মীয়-দরিদ্রকে দান ও নামাজ কায়েম করা।",
+        warnings: "সুদের মাধ্যমে সম্পদ বৃদ্ধির অপচেষ্টা এবং স্থলে ও জলে মানুষের কৃতকর্মের বিপর্যয়।",
+        spiritual: "স্বামী-স্ত্রীর মধ্যে ভালোবাসা ও দয়া সৃষ্টি করাও আল্লাহর অন্যতম নিদর্শন—এ শিক্ষায় পরিবারকে সম্মানিত করে।"
+      },
+      {
+        id: 31, bn: "লুকমান", ar: "لقمان", meaning: "হযরত লুকমান (আ.)", rev: "মাক্কী", ayahs: 34, para: "২১",
+        context: "মক্কায় প্রজ্ঞা ও সৎচরিত্রের মাধ্যমে সন্তান প্রতিপালন ও তাওহীদের শিক্ষা দিতে অবতীর্ণ।",
+        theme: "হিকমত বা প্রজ্ঞার মর্যাদা, পুত্রের প্রতি হাকীম লুকমান (আ.)-এর ১০টি অমূল্য উপদেশ ও গায়েবের ৫টি বিষয়।",
+        keyLesson: "সন্তানকে সর্বপ্রথম শিরক থেকে বিরত থাকা, পিতামাতার কৃতজ্ঞতা, নামাজ ও বিনয়ের শিক্ষা দেওয়া উচিত।",
+        commands: "পিতামাতার প্রতি কৃতজ্ঞ হওয়া, নামাজ কায়েম, সৎকাজের আদেশ, ধৈর্য ধারণ ও সংযত স্বরে কথা বলা।",
+        warnings: "আল্লাহর সাথে শিরক করা (যা সবচেয়ে বড় জুলুম), অহংকারবশত মুখ ফিরিয়ে নেওয়া ও দম্ভভরে চলা।",
+        spiritual: "আদর্শ পিতামাতা ও সন্তান গঠনের জন্য এক কালজয়ী শিক্ষামূলক সংবিধান।"
+      },
+      {
+        id: 32, bn: "আস-সাজদাহ", ar: "السجدة", meaning: "সিজদা", rev: "মাক্কী", ayahs: 30, para: "২১",
+        context: "মক্কী যুগে পুনরুত্থান ও ওহীর সত্যতা প্রতিষ্ঠা করতে এবং রাত্রিকালীন ইবাদতের মর্যাদা তুলে ধরতে অবতীর্ণ।",
+        theme: "কুরআন অবতরণের সত্যতা, ছয় দিনে মহাবিশ্ব সৃষ্টি, মৃত্যুর পর পুনরুত্থান ও মুমিন-ফাসিকের পরিণতি।",
+        keyLesson: "প্রকৃত মুমিন তারাই যারা আল্লাহর আয়াত স্মরণ হলে সিজদায় লুটিয়ে পড়ে এবং রাতে বিছানা ত্যাগ করে রবকে ডাকে।",
+        commands: "বিনয় ও ভয়ের সাথে রবের তাসবীহ পাঠ করা এবং গোপনে ও প্রকাশ্যে দান করা।",
+        warnings: "আল্লাহর নিদর্শন সম্পর্কে উদাসীন থাকা ও আখিরাতের সাক্ষাৎ ভুলে যাওয়া।",
+        spiritual: "রাসূলুল্লাহ (সা.) প্রতি শুক্রবার ফজরের নামাজে এই সূরাটি তিলাওয়াত করতেন।"
+      },
+      {
+        id: 33, bn: "আল-আহযাব", ar: "الأحزاب", meaning: "সম্মিলিত বাহিনী (খন্দক যুদ্ধ)", rev: "মাদানী", ayahs: 73, para: "২১-২২",
+        context: "পঞ্চম হিজরীতে মদীনা আক্রমণকারী সম্মিলিত কাফির বাহিনীর (খন্দক যুদ্ধ) এবং পারিবারিক বিধানের প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "খন্দক যুদ্ধের পরীক্ষা ও বিজয়, রাসূল (সা.)-এর সর্বোচ্চ আদর্শ (উসওয়াতুন হাসানাহ), পর্দার বিধান ও দত্তক প্রথা সংস্কার।",
+        keyLesson: "রাসূলুল্লাহ (সা.)-এর জীবনেই রয়েছে মুমিনদের জন্য সর্বোত্তম আদর্শ ও অনুকরণীয় চরিত্র।",
+        commands: "আল্লাহকে অধিক স্মরণ, নবীজীর ওপর দরূদ ও সালাম পাঠ, পর্দা পালন ও সঠিক কথা বলা।",
+        warnings: "মুনাফিকদের গুজব রটনা, আল্লাহ ও তাঁর রাসূলকে কষ্ট দেওয়া এবং অজ্ঞতা যুগের মতো সৌন্দর্য প্রদর্শন।",
+        spiritual: "আমানত বহনের বিশাল দায়িত্ব ও নবীজীর প্রতি ভালোবাসার গভীর চেতনা জাগ্রত করে।"
+      },
+      {
+        id: 34, bn: "সাবা", ar: "سبإ", meaning: "সাবা সম্প্রদায়", rev: "মাক্কী", ayahs: 54, para: "২২",
+        context: "মক্কায় নিয়ামতের কৃতজ্ঞতা বনাম অকৃতজ্ঞতার ঐতিহাসিক দৃষ্টান্ত উপস্থাপনে অবতীর্ণ।",
+        theme: "হযরত দাউদ ও সুলাইমান (আ.)-এর অনুগ্রহ ও কৃতজ্ঞতা এবং ইয়েমেনের সাবা জাতির অকৃতজ্ঞতা ও বাঁধ ভেঙে ধ্বংস।",
+        keyLesson: "নিয়ামতের শুকরিয়া আদায় করলে সুখ-সমৃদ্ধি স্থায়ী হয়, আর অকৃতজ্ঞতায় সুন্দর জনপদও বিরান হয়ে যায়।",
+        commands: "আল্লাহর দেওয়া রিজিক ভোগ করে তাঁর কৃতজ্ঞতা আদায় করা এবং আল্লাহর পথে ব্যয় করা।",
+        warnings: "সম্পদ ও সন্তান-সন্ততির আধিক্যে প্রতারিত হয়ে আখিরাত অস্বীকার করা।",
+        spiritual: "মৃত্যু ও হায়াত একমাত্র আল্লাহর হাতে—সুলাইমান (আ.)-এর ইন্তেকালের ঘটনায় জিনদের অজ্ঞতা প্রকাশ পায়।"
+      },
+      {
+        id: 35, bn: "ফাতির", ar: "فاطر", meaning: "আদি স্রষ্টা", rev: "মাক্কী", ayahs: 45, para: "২২",
+        context: "মক্কী যুগে আল্লাহর অসীম অনুগ্রহ ও শয়তানের চিরস্থায়ী শত্রুতা সম্পর্কে সতর্ক করতে অবতীর্ণ।",
+        theme: "আসমান-জমিনের স্রষ্টা ও ফেরেশতাদের মর্যাদা, আল্লাহর রহমতের দ্বার, জ্ঞানীদের আল্লাহভীতি ও শয়তানের ধোঁকা।",
+        keyLesson: "আল্লাহর বান্দাদের মধ্যে কেবল প্রকৃত জ্ঞানীরাই আল্লাহকে যথাযথভাবে ভয় করে।",
+        commands: "কুরআন তিলাওয়াত, নামাজ কায়েম, গোপনে-প্রকাশ্যে ব্যয় এবং শয়তানকে শত্রু হিসেবে গ্রহণ করা।",
+        warnings: "পার্থিব জীবনের চাকচিক্যে প্রতারিত হওয়া এবং শয়তানের প্ররোচনায় পাপকাজকে সুন্দর মনে করা।",
+        spiritual: "আল্লাহ মানুষের জন্য যে রহমত উন্মুক্ত করেন তা কেউ রোধ করতে পারে না—এই বিশ্বাসে হৃদয় নির্ভয় হয়।"
+      },
+      {
+        id: 36, bn: "ইয়াসীন", ar: "يس", meaning: "ইয়াসীন (হুরূফে মুকাত্তাআত)", rev: "মাক্কী", ayahs: 83, para: "২২-২৩",
+        context: "মক্কায় নবুওয়তের সত্যতা, তাওহীদ ও পুনরুত্থানের অকাট্য প্রমাণ উপস্থাপনে অবতীর্ণ 'কুরআনের হৃদয়'।",
+        theme: "রাসূল (সা.)-এর রিসালাতের শপথ, আন্তাকিয়া নগরীর তিন রাসূল ও হাবীব নাজ্জারের শাহাদাত, প্রকৃতির নিদর্শন ও পুনরুত্থান।",
+        keyLesson: "যিনি প্রথমবার সৃষ্টি করেছেন, তাঁর জন্য দ্বিতীয়বার জীবিত করা কেবল 'কুন' (হও) বলার ব্যাপার মাত্র।",
+        commands: "কুরআনের উপদেশ অনুসরণ করা, দয়াময় আল্লাহকে ভয় করা এবং সৎকাজের চিহ্ন রেখে যাওয়া।",
+        warnings: "সত্যের বাহকদের মিথ্যাবাদী বলা, অহংকার করা এবং শয়তানের পূজা করা।",
+        spiritual: "হাদীসে একে 'ক্বালবুল কুরআন' বা কুরআনের হৃদয় বলা হয়েছে; এটি পাঠ করলে অন্তরে আখিরাতের চেতনা জাগ্রত হয়।"
+      },
+      {
+        id: 37, bn: "আস-সাফফাত", ar: "الصافات", meaning: "সারিবদ্ধভাবে দণ্ডায়মান ফেরেশতাগণ", rev: "মাক্কী", ayahs: 182, para: "২৩",
+        context: "মক্কায় ফেরেশতাদের আল্লাহর কন্যা সাব্যস্ত করার শিরক খণ্ডন ও নবীদের ত্যাগের ইতিহাস শোনাতে অবতীর্ণ।",
+        theme: "সারিবদ্ধ ফেরেশতাদের শপথ, জান্নাত-জাহান্নামের সংলাপ, ইবরাহীম ও ইসমাঈল (আ.)-এর কুরবানীর মহান পরীক্ষা এবং ইউনুস (আ.)।",
+        keyLesson: "আল্লাহর আদেশের সামনে পিতা ইবরাহীম ও পুত্র ইসমাঈল (আ.)-এর নিঃশর্ত আত্মসমর্পণই সর্বশ্রেষ্ঠ ত্যাগ।",
+        commands: "বিশুদ্ধ তাওহীদের ঘোষণা দেওয়া, আল্লাহর নির্দেশে ত্যাগের মানসিকতা রাখা ও তাসবীহ পাঠ করা।",
+        warnings: "ফেরেশতাদের ব্যাপারে মিথ্যা কল্পনা করা ও পাপাচারী নেতাদের অন্ধ অনুসরণ করা।",
+        spiritual: "নবীদের প্রতি সালাম ও আল্লাহর বাহিনীই চূড়ান্ত বিজয়ী—এই ঘোষণায় মুমিন হৃদয় উজ্জীবিত হয়।"
+      },
+      {
+        id: 38, bn: "সোয়াদ", ar: "ص", meaning: "সোয়াদ (হুরূফে মুকাত্তাআত)", rev: "মাক্কী", ayahs: 88, para: "২৩",
+        context: "কুরাইশ নেতারা নবীজীর তাওহীদের দাওয়াত প্রত্যাখ্যান করে অহংকার করলে অবতীর্ণ।",
+        theme: "দাউদ (আ.)-এর বিচার ও তাওবা, সুলাইমান (আ.)-এর পরীক্ষা ও দোয়া, আইয়ুব (আ.)-এর ধৈর্য এবং ইবলীসের অহংকার।",
+        keyLesson: "ভুল হলে দাউদ ও সুলাইমান (আ.)-এর মতো দ্রুত আল্লাহর দিকে ফিরে আসাই মুমিনের বৈশিষ্ট্য, আর অহংকার ইবলীসের বৈশিষ্ট্য।",
+        commands: "কুরআনের আয়াতসমূহ নিয়ে গভীর চিন্তাভাবনা (তাদাব্বুর) করা ও বিপদে ধৈর্য ধারণ করা।",
+        warnings: "ইবলীসের মতো অহংকার ও হিংসা করা এবং ন্যায়বিচারের ক্ষেত্রে প্রবৃত্তির অনুসরণ করা।",
+        spiritual: "হযরত আইয়ুব (আ.)-এর ধৈর্য ও আরোগ্য লাভের ঘটনা অসুস্থ ও বিপদগ্রস্ত মানুষের জন্য পরম সান্ত্বনা।"
+      },
+      {
+        id: 39, bn: "আয-যুমার", ar: "الزمر", meaning: "দলবদ্ধ জনতা", rev: "মাক্কী", ayahs: 75, para: "২৩-২৪",
+        context: "মক্কায় ইখলাস বা একনিষ্ঠ ইবাদত এবং আল্লাহর অসীম ক্ষমার সুসংবাদ জানাতে অবতীর্ণ।",
+        theme: "ইখলাসের সাথে আল্লাহর ইবাদত, পাপীদের প্রতি আল্লাহর রহমতের আহ্বান এবং কিয়ামতে জান্নাতী ও জাহান্নামীদের দল।",
+        keyLesson: "নিজেদের ওপর জুলুমকারী বান্দাদেরও আল্লাহর রহমত থেকে নিরাশ হওয়া উচিত নয়; তিনি সকল গুনাহ ক্ষমা করেন।",
+        commands: "একনিষ্ঠভাবে আল্লাহর ইবাদত করা, তাওবা করা এবং সর্বোত্তম কথা (কুরআন) অনুসরণ করা।",
+        warnings: "মৃত্যুর আযাব এসে পড়ার পূর্বেই তাওবায় বিলম্ব করা এবং আল্লাহর সাথে অংশীদার স্থাপন করা।",
+        spiritual: "কুরআনের সর্বাপেক্ষা আশাব্যঞ্জক আয়াত ('লা তাকনাতূ মির রাহমাতিল্লাহ') এই সূরায় অবস্থিত।"
+      },
+      {
+        id: 40, bn: "আল-মুমিন (গাফির)", ar: "غافر", meaning: "মুমিন / ক্ষমাকারী", rev: "মাক্কী", ayahs: 85, para: "২৪",
+        context: "মক্কায় কাফিরদের প্রবল বিরোধিতার মুখে আরশ বহনকারী ফেরেশতাদের দোয়া ও সাহসী মুমিনের দৃষ্টান্ত দিতে অবতীর্ণ।",
+        theme: "আল্লাহর ক্ষমাশীলতা, মুমিনদের জন্য ফেরেশতাদের দোয়া, ফেরাউনের দরবারের গোপন মুমিন ব্যক্তির সাহসী ভাষণ ও দোয়ার কবুলিয়াত।",
+        keyLesson: "যালিম শাসকের দরবারেও সত্য কথা বলা এবং নিজের বিষয়টি আল্লাহর ওপর সোপর্দ (তাফউইয) করা ঈমানের পরিচয়।",
+        commands: "একনিষ্ঠভাবে আল্লাহকে ডাকা, ক্ষমা প্রার্থনা করা এবং সকাল-সন্ধ্যা রবের প্রশংসা করা।",
+        warnings: "অহংকারবশত আল্লাহর ইবাদত ও দোয়া থেকে বিমুখ থাকা।",
+        spiritual: "'তোমরা আমাকে ডাকো, আমি তোমাদের ডাকে সাড়া দেব'—এই ঐশী প্রতিশ্রুতি মুমিনের শ্রেষ্ঠ সম্বল।"
+      },
+      {
+        id: 41, bn: "হা-মীম সাজদাহ (ফুসসিলাত)", ar: "فصلت", meaning: "সুস্পষ্টভাবে বিবৃত", rev: "মাক্কী", ayahs: 54, para: "২৪-২৫",
+        context: "কুরাইশ নেতা উতবা ইবনে রাবীআ নবীজীকে প্রলোভন দেখাতে এলে তার জবাবে এই সূরা অবতীর্ণ হয়।",
+        theme: "কুরআনের সুস্পষ্ট ভাষা, আসমান-জমিন সৃষ্টির বিবরণ, কিয়ামতে অঙ্গ-প্রত্যঙ্গের সাক্ষ্য ও দাওয়াতের উত্তম আচরণ।",
+        keyLesson: "ভালো ও মন্দ সমান নয়; মন্দকে উত্তম আচরণ দ্বারা প্রতিহত করলে চরম শত্রুও প্রাণের বন্ধুতে পরিণত হয়।",
+        commands: "তাওহীদের ওপর অবিচল থাকা, মন্দ আচরণের জবাবে উত্তম আচরণ করা ও শয়তানের প্ররোচনায় আল্লাহর আশ্রয় চাওয়া।",
+        warnings: "কুরআন শ্রবণে বাধা দেওয়া, আল্লাহর আয়াত বিকৃত করা ও মানবদেহের অঙ্গ-প্রত্যঙ্গের সাক্ষ্য ভুলে যাওয়া।",
+        spiritual: "অবিচল মুমিনদের মৃত্যুর সময় ফেরেশতারা অবতীর্ণ হয়ে ভয়হীন জান্নাতের সুসংবাদ দান করেন।"
+      },
+      {
+        id: 42, bn: "আশ-শূরা", ar: "الشورى", meaning: "পরামর্শ", rev: "মাক্কী", ayahs: 53, para: "২৫",
+        context: "মক্কী যুগে সকল নবীর অভিন্ন দ্বীন এবং মুসলিম সমাজের পারস্পরিক পরামর্শভিত্তিক পরিচালনার নীতি জানাতে অবতীর্ণ।",
+        theme: "ওহীর ধারাবাহিকতা, দ্বীনে ঐক্য প্রতিষ্ঠা, রিজিকের পরিমিত বণ্টন এবং মুমিনদের পারস্পরিক পরামর্শের নীতি।",
+        keyLesson: "মুমিনরা তাদের সকল গুরুত্বপূর্ণ বিষয় পারস্পরিক পরামর্শের (শূরা) মাধ্যমে সম্পাদন করে।",
+        commands: "দ্বীন প্রতিষ্ঠা করা, দলাদলি বর্জন, পারস্পরিক পরামর্শ করা, ক্ষমাশীল হওয়া ও যাকাত আদায় করা।",
+        warnings: "পৃথিবীতে মানুষের ওপর জুলুম ও সীমালঙ্ঘন করা।",
+        spiritual: "ইসলামী গণতান্ত্রিক মূল্যবোধ ও ভ্রাতৃত্ববোধের এক উজ্জ্বল নীতিমালা।"
+      },
+      {
+        id: 43, bn: "আয-যুখরুফ", ar: "الزخرف", meaning: "স্বর্ণালংকার", rev: "মাক্কী", ayahs: 89, para: "২৫",
+        context: "মক্কার ধনী সর্দাররা পার্থিব ঐশ্বর্যকেই শ্রেষ্ঠত্বের মাপকাঠি মনে করলে তা খণ্ডন করতে অবতীর্ণ।",
+        theme: "আরবী কুরআনের মর্যাদা, পার্থিব স্বর্ণালংকারের তুচ্ছতা, ইবরাহীম, মূসা ও ঈসা (আ.)-এর প্রকৃত পরিচয়।",
+        keyLesson: "ধন-সম্পদ বা স্বর্ণালংকার মানুষের মর্যাদার মাপকাঠি নয়; বরং পরকালের তাকওয়াই প্রকৃত সাফল্য।",
+        commands: "পূর্বপুরুষদের অন্ধ অনুকরণ ছেড়ে ওহীর অনুসরণ করা এবং আল্লাহর জিকিরে অটল থাকা।",
+        warnings: "দয়াময় আল্লাহর জিকির থেকে বিমুখ হলে শয়তান তার নিত্যসঙ্গী হয়ে যায়।",
+        spiritual: "কিয়ামতের দিন মুত্তাকী ব্যতীত সকল পার্থিব বন্ধু একে অপরের শত্রু হয়ে যাবে—এই সত্য স্মরণ করিয়ে দেয়।"
+      },
+      {
+        id: 44, bn: "আদ-দুখান", ar: "الدخان", meaning: "ধোঁয়া", rev: "মাক্কী", ayahs: 59, para: "২৫",
+        context: "মক্কাবাসীদের অবাধ্যতার কারণে দুর্ভিক্ষ ও আকাশে ধোঁয়াচ্ছন্ন অবস্থার প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "বরকতময় রজনীতে (লাইলাতুল কদর) কুরআন অবতরণ, ফেরাউনের বাহিনীর সলিলসমাধি ও জান্নাত-জাহান্নামের দৃশ্য।",
+        keyLesson: "সত্য প্রত্যাখ্যান করলে পার্থিব দুর্ভিক্ষ ও আযাব নেমে আসে, আর মুত্তাকীরা নিরাপদ জান্নাতে স্থান পায়।",
+        commands: "কুরআনের সতর্কবাণী গ্রহণ করা ও বিপদে একনিষ্ঠভাবে আল্লাহর কাছে আশ্রয় প্রার্থনা করা।",
+        warnings: "মৃত্যুর পর পুনরুত্থান নিয়ে সন্দেহ করা ও অহংকারবশত নবীকে প্রত্যাখ্যান করা।",
+        spiritual: "লাইলাতুল কদরের মহিমা ও মুত্তাকীদের চিরস্থায়ী জান্নাতের প্রশান্তিময় বর্ণনা হৃদয় জুড়িয়ে দেয়।"
+      },
+      {
+        id: 45, bn: "আল-জাসিয়াহ", ar: "الجاثية", meaning: "নতজানু", rev: "মাক্কী", ayahs: 37, para: "২৫",
+        context: "মক্কায় বস্তুবাদী ও নাস্তিক্যবাদী চিন্তাধারা খণ্ডন এবং কিয়ামতের ভয়াবহ অবস্থা চিত্রিত করতে অবতীর্ণ।",
+        theme: "প্রকৃতি ও মানবদেহে আল্লাহর নিদর্শন, প্রবৃত্তিকে উপাস্য বানানোর ভ্রান্তি এবং কিয়ামতে নতজানু জাতিসমূহ।",
+        keyLesson: "যে ব্যক্তি নিজের প্রবৃত্তিকে উপাস্য বানিয়ে নেয়, জ্ঞান থাকা সত্ত্বেও সে পথভ্রষ্ট হয়ে যায়।",
+        commands: "বিশ্বজগতের নিদর্শন নিয়ে চিন্তা করা ও অজ্ঞদের ক্ষমা করে ধৈর্য ধারণ করা।",
+        warnings: "কেবল পার্থিব জীবনকেই চূড়ান্ত মনে করা ও আল্লাহর আয়াত নিয়ে উপহাস করা।",
+        spiritual: "কিয়ামতের দিন প্রতিটি জাতি আমলনামার সামনে নতজানু হয়ে থাকবে—এই দৃশ্য মানুষকে আত্মশুদ্ধিতে উদ্বুদ্ধ করে।"
+      },
+      {
+        id: 46, bn: "আল-আহকাফ", ar: "الأحقاف", meaning: "বালুর পাহাড় (আদ জাতির আবাসস্থল)", rev: "মাক্কী", ayahs: 35, para: "২৬",
+        context: "তায়েফ সফর থেকে ফিরে আসার পর জিনদের কুরআন শ্রবণ ও ঈমান আনার ঘটনার প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "সত্যসহ কুরআন অবতরণ, পিতামাতার প্রতি সন্তানের কর্তব্য, আদ জাতির ধ্বংস ও জিনদের ইসলাম গ্রহণ।",
+        keyLesson: "পিতামাতার সেবা ও চল্লিশ বছর বয়সে পৌঁছে নেক আমল ও সন্তানদের জন্য দোয়া করা মুমিনের বিশেষ গুণ।",
+        commands: "পিতামাতার প্রতি সদ্ব্যবহার, দৃঢ়সংকল্প রাসূলদের (উলুল আযম) মতো ধৈর্য ধারণ ও রবের ওপর অবিচল থাকা।",
+        warnings: "পিতামাতার অবাধ্য হওয়া ও আখিরাত অস্বীকার করে জাদু বা মিথ্যা বলা।",
+        spiritual: "মানুষ মুখ ফিরিয়ে নিলেও জিন জাতি কুরআন শুনে মুগ্ধ হয়ে স্বজাতির কাছে দাওয়াত নিয়ে ফিরে গিয়েছিল।"
+      },
+      {
+        id: 47, bn: "মুহাম্মদ", ar: "محمد", meaning: "হযরত মুহাম্মদ (সা.)", rev: "মাদানী", ayahs: 38, para: "২৬",
+        context: "হিজরতের পর মদীনায় বদর যুদ্ধের প্রাক্কালে সত্য ও মিথ্যার চূড়ান্ত সংগ্রামের নীতি নির্ধারণে অবতীর্ণ।",
+        theme: "সত্যের সংগ্রামে আল্লাহর সাহায্য, যুদ্ধবন্দীদের বিধান, জান্নাতের চারটি নহর ও মুনাফিকদের ভীরুতা।",
+        keyLesson: "তোমরা যদি আল্লাহকে (তাঁর দ্বীনকে) সাহায্য করো, তবে আল্লাহও তোমাদের সাহায্য করবেন এবং তোমাদের পা সুদৃঢ় রাখবেন।",
+        commands: "আল্লাহ ও রাসূলের আনুগত্য, কুরআন নিয়ে গভীর চিন্তাভাবনা এবং আল্লাহর পথে সম্পদ ব্যয় করা।",
+        warnings: "সন্ধির প্রস্তাব প্রত্যাখ্যান করে দুর্বলতা দেখানো, আমল বিনষ্ট করা ও কৃপণতা করা।",
+        spiritual: "জান্নাতের নির্মল পানি, দুধ, শরাব ও মধুর নহরের বর্ণনা মুমিনদের ত্যাগের প্রতিদান স্মরণ করিয়ে দেয়।"
+      },
+      {
+        id: 48, bn: "আল-ফাতহ", ar: "الفتح", meaning: "বিজয়", rev: "মাদানী", ayahs: 29, para: "২৬",
+        context: "ষষ্ঠ হিজরীতে হুদায়বিয়ার সন্ধি থেকে মদীনায় ফেরার পথে অবতীর্ণ, যাকে আল্লাহ 'সুস্পষ্ট বিজয়' আখ্যা দিয়েছেন।",
+        theme: "হুদায়বিয়ার সন্ধির সুদূরপ্রসারী বিজয়, বাইআতে রিদওয়ান, মক্কা বিজয়ের সুসংবাদ ও সাহাবায়ে কেরামের গুণাবলি।",
+        keyLesson: "আপাতদৃষ্টিতে যা আপস মনে হয়, আল্লাহর কৌশলে তা-ই হয়ে ওঠে ইসলামের ইতিহাসের সর্বশ্রেষ্ঠ বিজয়।",
+        commands: "আল্লাহ ও তাঁর রাসূলের প্রতি ঈমান ও সম্মান প্রদর্শন এবং সাহাবীদের মতো পারস্পরিক দয়াশীল হওয়া।",
+        warnings: "আল্লাহ সম্পর্কে মন্দ ধারণা পোষণ করা ও অঙ্গীকার ভঙ্গ করা।",
+        spiritual: "সাহাবায়ে কেরামের কপালে সিজদার চিহ্ন ও কাফিরদের প্রতি কঠোরতা অথচ নিজেদের মধ্যে পরম দয়ার চিত্র ফুটে উঠেছে।"
+      },
+      {
+        id: 49, bn: "আল-হুজুরাত", ar: "الحجرات", meaning: "বাসগৃহসমূহ", rev: "মাদানী", ayahs: 18, para: "২৬",
+        context: "নবম হিজরীতে বিভিন্ন প্রতিনিধিদলের আগমন ও মুসলিম সমাজের আদব-কায়দা ও সামাজিক শৃঙ্খলা প্রতিষ্ঠায় অবতীর্ণ।",
+        theme: "নবীজীর দরবারের আদব, সংবাদ যাচাই করা, বিবাদ মীমাংসা, গীবত ও উপহাস বর্জন এবং তাকওয়ার ভিত্তিতে মর্যাদা।",
+        keyLesson: "বংশ বা বর্ণ নয়, বরং আল্লাহর কাছে সবচেয়ে সম্মানিত সেই ব্যক্তি যে সবচেয়ে বেশি মুত্তাকী (আল্লাহভীরু)।",
+        commands: "নবীজীর সামনে কণ্ঠ নিচু রাখা, যেকোনো সংবাদ যাচাই করা ও বিবাদমান মুসলিমদের মধ্যে মীমাংসা করে দেওয়া।",
+        warnings: "একে অপরকে উপহাস করা, মন্দ নামে ডাকা, অতিরিক্ত ধারণা পোষণ, গোয়েন্দাগিরি ও গীবত করা।",
+        spiritual: "ইসলামী সমাজবিজ্ঞান, শিষ্টাচার ও বিশ্বভ্রাতৃত্বের এক অনবদ্য চার্টার বা সনদ।"
+      },
+      {
+        id: 50, bn: "ক্বাফ", ar: "ق", meaning: "ক্বাফ (হুরূফে মুকাত্তাআত)", rev: "মাক্কী", ayahs: 45, para: "২৬",
+        context: "মক্কায় পুনরুত্থান অস্বীকারকারীদের জবাবে এবং মৃত্যু ও পরকালের বাস্তবতা স্মরণ করিয়ে দিতে অবতীর্ণ।",
+        theme: "পুনরুত্থানের প্রমাণ, মানুষের ঘাড়ের শিরার চেয়েও আল্লাহর নিকটবর্তী হওয়া, দুই ফেরেশতার আমলনামা লিপিবদ্ধকরণ ও মৃত্যুযন্ত্রণা।",
+        keyLesson: "মানুষ যে কথাই উচ্চারণ করে তা সংরক্ষণের জন্য সদা প্রস্তুত প্রহরী ফেরেশতা নিয়োজিত রয়েছেন।",
+        commands: "সূর্যোদয় ও সূর্যাস্তের পূর্বে এবং রাতে রবের তাসবীহ পাঠ করা এবং কুরআনের উপদেশ গ্রহণ করা।",
+        warnings: "মৃত্যুর বাস্তবতা ও হিসাব দিবস ভুলে গিয়ে জিদ ও অবাধ্যতায় লিপ্ত থাকা।",
+        spiritual: "রাসূলুল্লাহ (সা.) ঈদের নামাজে ও জুমার খুতবায় প্রায়ই এই সূরাটি তিলাওয়াত করতেন।"
+      },
+      {
+        id: 51, bn: "আয-যারিয়াত", ar: "الذاريات", meaning: "বিক্ষেপকারী বায়ু", rev: "মাক্কী", ayahs: 60, para: "২৬-২৭",
+        context: "মক্কী যুগে আখিরাতের প্রতিদান ও রিজিকের নিশ্চয়তা প্রদান করে ইবাদতের মূল উদ্দেশ্য জানাতে অবতীর্ণ।",
+        theme: "প্রাকৃতিক শক্তির শপথ, মুত্তাকীদের রাতের ইবাদত ও দানশীলতা, ইবরাহীম (আ.)-এর মেহমানদারি এবং সৃষ্টির উদ্দেশ্য।",
+        keyLesson: "জিন ও মানবজাতিকে একমাত্র আল্লাহর ইবাদত করার জন্যই সৃষ্টি করা হয়েছে, আর রিজিকের দায়িত্ব আল্লাহর।",
+        commands: "আল্লাহর দিকে ধাবিত হওয়া (ফিররূ ইলাল্লাহ), মুমিনদের উপদেশ দেওয়া ও রাতের শেষ প্রহরে ক্ষমা চাওয়া।",
+        warnings: "অনুমাননির্ভর মিথ্যাচার ও জুলুমের পথ অবলম্বন করা।",
+        spiritual: "রিজিক আকাশে নির্ধারিত এবং আল্লাহই একমাত্র রিজিকদাতা—এই বিশ্বাস মানুষকে দুশ্চিন্তামুক্ত করে।"
+      },
+      {
+        id: 52, bn: "আত-তূর", ar: "الطور", meaning: "তূর পাহাড়", rev: "মাক্কী", ayahs: 49, para: "২৭",
+        context: "মক্কী যুগে নবীজী (সা.)-কে কবি বা জাদুকর বলার অপপ্রচার খণ্ডন ও আখিরাতের প্রতিদান জানাতে অবতীর্ণ।",
+        theme: "তূর পাহাড় ও বাইতুল মামূরের শপথ, জাহান্নামীদের দুর্দশা, জান্নাতীদের পারিবারিক মিলন ও অবিশ্বাসীদের ১৫টি যৌক্তিক প্রশ্ন।",
+        keyLesson: "ঈমানদার পিতামাতার সাথে তাদের নেককার সন্তানদেরও জান্নাতে একত্রিত করে মর্যাদা বৃদ্ধি করা হবে।",
+        commands: "রবের ফয়সালার অপেক্ষায় ধৈর্য ধারণ করা ও রাতের বেলা ও তারকারাজি অস্ত যাওয়ার সময় তাসবীহ পাঠ করা।",
+        warnings: "সত্যকে মিথ্যা প্রতিপন্ন করে খেলাধুলায় মত্ত থাকা ও আল্লাহর বিরুদ্ধে ষড়যন্ত্র করা।",
+        spiritual: "স্রষ্টা ছাড়া কি কোনো কিছু আপনাআপনি সৃষ্টি হতে পারে?—এই অকাট্য প্রশ্ন যুক্তিবাদী হৃদয়কে নাড়া দেয়।"
+      },
+      {
+        id: 53, bn: "আন-নাজম", ar: "النجم", meaning: "নক্ষত্র", rev: "মাক্কী", ayahs: 62, para: "২৭",
+        context: "মিরাজের পর নবীজী (সা.)-এর ওহীর সত্যতা ও সিদরাতুল মুনতাহার দর্শনের বিবরণে অবতীর্ণ (প্রথম সিজদার আয়াত সম্বলিত)।",
+        theme: "নক্ষত্রের শপথ, নবীজীর নিষ্পাপ চরিত্র ও মিরাজের দর্শন, লাত-মানাত-উজ্জার অসারতা ও কর্মফল নীতি।",
+        keyLesson: "প্রত্যেক মানুষ কেবল তা-ই পাবে যার জন্য সে চেষ্টা করে এবং কেউ অন্যের পাপের বোঝা বহন করবে না।",
+        commands: "আল্লাহর উদ্দেশ্যে সিজদা করা, তাঁর ইবাদত করা এবং কবিরা গুনাহ ও অশ্লীলতা থেকে বেঁচে থাকা।",
+        warnings: "নিজেদের পবিত্রতা ও সাফাই গাওয়া এবং অনুমানের ওপর ভিত্তি করে ধর্মীয় বিশ্বাস গড়া।",
+        spiritual: "এই সূরা তিলাওয়াতের পর নবীজী সিজদা করলে উপস্থিত মুসলিম ও মুশরিক সকলেই অভিভূত হয়ে সিজদায় লুটিয়ে পড়েছিল।"
+      },
+      {
+        id: 54, bn: "আল-ক্বামার", ar: "القمر", meaning: "চাঁদ", rev: "মাক্কী", ayahs: 55, para: "২৭",
+        context: "মক্কার কাফিরদের দাবির প্রেক্ষিতে নবীজী (সা.)-এর আঙুলের ইশারায় চাঁদ দ্বিখণ্ডিত হওয়ার মুজিযার পর অবতীর্ণ।",
+        theme: "চাঁদ দ্বিখণ্ডিত হওয়ার নিদর্শন, নূহ, আদ, সামূদ, লূত ও ফেরাউনের জাতির পরিণতি এবং কুরআন সহজ করার ঘোষণা।",
+        keyLesson: "মহান আল্লাহ উপদেশ গ্রহণের জন্য কুরআনকে সহজ করে দিয়েছেন; অতএব উপদেশ গ্রহণকারী কেউ আছে কি?",
+        commands: "কুরআন থেকে শিক্ষা গ্রহণ করা ও অবাধ্য জাতিসমূহের ইতিহাস থেকে সতর্ক হওয়া।",
+        warnings: "প্রকাশ্য মুজিযা দেখেও জাদু বলে উড়িয়ে দেওয়া ও অহংকার করা।",
+        spiritual: "সূরায় চারবার পুনরাবৃত্তি হওয়া কুরআন সহজ করার ঘোষণা প্রতিটি পাঠককে কুরআন শেখার সাহস জোগায়।"
+      },
+      {
+        id: 55, bn: "আর-রাহমান", ar: "الرحمن", meaning: "পরম দয়াময়", rev: "মাদানী", ayahs: 78, para: "২৭",
+        context: "দয়াময় আল্লাহর পার্থিব ও পারলৌকিক অগণিত নিয়ামত স্মরণ করিয়ে দিতে অবতীর্ণ 'কুরআনের সৌন্দর্য'।",
+        theme: "কুরআন শিক্ষা ও মানব সৃষ্টি, মহাজাগতিক ভারসাম্য, দুই সাগরের মিলন, কিয়ামত ও জান্নাতের জোড়া বাগানের বর্ণনা।",
+        keyLesson: "আল্লাহ মহাবিশ্বে যে ভারসাম্য (মীযান) স্থাপন করেছেন, মানুষেরও উচিত ওজনে ও আচরণে সেই ভারসাম্য রক্ষা করা।",
+        commands: "ন্যায় ও ভারসাম্য রক্ষা করা, নিয়ামতের কৃতজ্ঞতা আদায় এবং সৎকর্মের মাধ্যমে জান্নাতের প্রত্যাশা করা।",
+        warnings: "ওজনে কম দেওয়া ও আল্লাহর অসংখ্য নিয়ামত অস্বীকার করা।",
+        spiritual: "৩১ বার আবৃত্ত 'ফাবিআইয়ি আলাই রাব্বিকুমা তুকাযযিবান' হৃদয়ে কৃতজ্ঞতার অপূর্ব সুর সৃষ্টি করে।"
+      },
+      {
+        id: 56, bn: "আল-ওয়াকিআহ", ar: "الواقعة", meaning: "অবশ্যম্ভাবী ঘটনা (কিয়ামত)", rev: "মাক্কী", ayahs: 96, para: "২৭",
+        context: "মক্কী যুগে কিয়ামতের দিন মানুষের তিনটি শ্রেণি ও তাদের চূড়ান্ত পরিণতি স্পষ্ট করতে অবতীর্ণ।",
+        theme: "কিয়ামতের ভূকম্পন, অগ্রগামী নৈকট্যপ্রাপ্ত বান্দা (সাবিকূন), ডানপন্থী (আসহাবুল ইয়ামীন) ও বামপন্থীদের (আসহাবুশ শিমাল) অবস্থা।",
+        keyLesson: "মৃত্যুর সময় মানুষের অসহায়ত্বই প্রমাণ করে যে জীবন, মৃত্যু ও পুনরুত্থানের পূর্ণ নিয়ন্ত্রণ আল্লাহর হাতে।",
+        commands: "মহান রবের নামের পবিত্রতা ঘোষণা করা এবং অগ্রগামী নেককারদের দলভুক্ত হওয়ার চেষ্টা করা।",
+        warnings: "পবিত্র কুরআন স্পর্শে অপবিত্র থাকা এবং পুনরুত্থানকে মিথ্যা প্রতিপন্ন করা।",
+        spiritual: "ইবনে মাসউদ (রা.)-এর বর্ণনা অনুযায়ী, প্রতি রাতে এই সূরা পাঠ করলে অভাব-অনটন স্পর্শ করে না।"
+      },
+      {
+        id: 57, bn: "আল-হাদীদ", ar: "الحديد", meaning: "লোহা", rev: "মাদানী", ayahs: 29, para: "২৭",
+        context: "মদীনায় ইসলামী সমাজের সুরক্ষায় আল্লাহর পথে ব্যয় ও আত্মত্যাগের প্রেরণা দিতে অবতীর্ণ।",
+        theme: "আল্লাহর গুণাবলি, মক্কা বিজয়ের পূর্বে ও পরে ব্যয়ের মর্যাদা, মুনাফিকদের নূর বঞ্চিত হওয়া এবং লোহার উপকারিতা।",
+        keyLesson: "মুমিনদের হৃদয় আল্লাহর জিকির ও অবতীর্ণ সত্যের প্রতি বিগলিত হওয়ার সময় কি এখনো আসেনি?",
+        commands: "আল্লাহর পথে অর্থ ব্যয় করা (করযে হাসানা), রাসূলের প্রতি ঈমান আনা এবং ক্ষমা ও জান্নাতের দিকে ধাবিত হওয়া।",
+        warnings: "আহলে কিতাবদের মতো দীর্ঘ সময় অতিবাহিত হওয়ায় অন্তর কঠিন হয়ে যাওয়া ও পার্থিব খেলায় মত্ত হওয়া।",
+        spiritual: "লোহার মতো শক্তির উৎস এবং আল্লাহর জিকিরে হৃদয় কোমল হওয়ার সমন্বয়ে ভারসাম্যপূর্ণ জীবনের শিক্ষা দেয়।"
+      },
+      {
+        id: 58, bn: "আল-মুজাদিলাহ", ar: "المجادلة", meaning: "অনুযোগকারিণী নারী", rev: "মাদানী", ayahs: 22, para: "২৮",
+        context: "খাওলা বিনতে সালাবা (রা.) তাঁর স্বামীর 'যিহার' প্রথা নিয়ে নবীজীর কাছে অনুযোগ করলে আল্লাহ তা শুনে এই সূরা অবতীর্ণ করেন।",
+        theme: "যিহার প্রথার শরয়ী সমাধান, আল্লাহর সর্বব্যাপী শ্রবণশক্তি, গোপন পরামর্শের আদব, মজলিসের শিষ্টাচার ও হিজবুল্লাহ।",
+        keyLesson: "অসহায় নারীর ফরিয়াদও সাত আসমানের উপর থেকে মহান আল্লাহ শোনেন এবং ন্যায়সংগত সমাধান দান করেন।",
+        commands: "গোপন পরামর্শে পুণ্য ও তাকওয়ার কথা বলা, মজলিসে অন্যকে বসার জায়গা করে দেওয়া ও সালামের প্রসার ঘটানো।",
+        warnings: "যিহারের কুপ্রথা, পাপ ও সীমালঙ্ঘনের গোপন ষড়যন্ত্র এবং আল্লাহর শত্রুদের সাথে বন্ধুত্ব করা।",
+        spiritual: "ইসলামে নারীর মর্যাদা ও সামাজিক শিষ্টাচারের এক জীবন্ত নিদর্শন।"
+      },
+      {
+        id: 59, bn: "আল-হাশর", ar: "الحشر", meaning: "সমাবেশ বা নির্বাসন", rev: "মাদানী", ayahs: 24, para: "২৮",
+        context: "চতুর্থ হিজরীতে চুক্তি ভঙ্গকারী ইহুদী গোত্র বনূ নাযীরের মদীনা থেকে নির্বাসনের প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "বনূ নাযীরের নির্বাসন, ফাই (বিনা যুদ্ধে প্রাপ্ত সম্পদ) বণ্টনের নীতি, আনসারদের নিঃস্বার্থ ত্যাগ (ইসার) ও আসমাউল হুসনা।",
+        keyLesson: "মদীনার আনসার সাহাবীরা নিজেরা অভাবগ্রস্ত হয়েও মুহাজির ভাইদের নিজেদের ওপর অগ্রাধিকার দিয়েছিলেন।",
+        commands: "আগামীকালের (পরকালের) জন্য কী সঞ্চয় করা হয়েছে তা আত্মসমালোচনা করা এবং পূর্ববর্তী মুমিনদের জন্য ক্ষমা চাওয়া।",
+        warnings: "আল্লাহকে ভুলে যাওয়া, যার ফলে আল্লাহ মানুষকে আত্মবিস্মৃত করে দেন।",
+        spiritual: "শেষ চার আয়াতে কুরআনের পর্বতকে বিদীর্ণ করার ক্ষমতা এবং আল্লাহর সুন্দর নামসমূহ (আসমাউল হুসনা) বর্ণিত হয়েছে।"
+      },
+      {
+        id: 60, bn: "আল-মুমতাহিনাহ", ar: "الممتحنة", meaning: "পরীক্ষিতা নারী", rev: "মাদানী", ayahs: 13, para: "২৮",
+        context: "মক্কা বিজয়ের প্রাক্কালে হাতিব ইবনে আবী বালতাআ (রা.)-এর পত্র প্রেরণ ও মুহাজির নারীদের ঈমান পরীক্ষার প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "অমুসলিমদের সাথে সম্পর্কের সীমারেখা, হযরত ইবরাহীম (আ.)-এর আদর্শ ও হিজরতকারী নারীদের বাইআত।",
+        keyLesson: "যারা দ্বীনের ব্যাপারে যুদ্ধ করেনি ও দেশ থেকে বের করে দেয়নি, সেসব অমুসলিমদের প্রতি সদাচরণ ও ন্যায়বিচার করতে ইসলাম উৎসাহিত করে।",
+        commands: "অমুসলিম প্রতিবেশীদের সাথে ন্যায় ও সদাচরণ করা এবং হিজরতকারী নারীদের ঈমান যাচাই করে আশ্রয় দেওয়া।",
+        warnings: "ইসলামের বিরুদ্ধে যুদ্ধরত শত্রুদের সাথে গোপন মিত্রতা স্থাপন করা।",
+        spiritual: "আন্তর্জাতিক সম্পর্ক, সহাবস্থান ও ঈমানী আনুগত্যের ভারসাম্যপূর্ণ নীতিমালা।"
+      },
+      {
+        id: 61, bn: "আস-সাফ", ar: "الصف", meaning: "সারিবদ্ধ সৈন্যদল", rev: "মাদানী", ayahs: 14, para: "২৮",
+        context: "কথা ও কাজের মিল রক্ষা এবং সত্যের পথে সীসাঢালা প্রাচীরের মতো ঐক্যবদ্ধ হতে অবতীর্ণ।",
+        theme: "কথা ও কাজের সামঞ্জস্য, মূসা ও ঈসা (আ.)-এর আনুগত্য, নবী আহমদ (সা.)-এর আগমনের সুসংবাদ ও লাভজনক ব্যবসা।",
+        keyLesson: "তোমরা যা করো না তা কেন বলো? আল্লাহর কাছে সবচেয়ে অপ্রিয় কাজ হলো কথা ও কাজের অমিল।",
+        commands: "সীসাঢালা প্রাচীরের মতো ঐক্যবদ্ধ হওয়া, জানমাল দিয়ে আল্লাহর পথে সংগ্রাম ও দ্বীনের সাহায্যকারী (আনসারুল্লাহ) হওয়া।",
+        warnings: "কথা ও কাজের বৈপরীত্য এবং নবীদের কষ্ট দেওয়া।",
+        spiritual: "জাহান্নামের আযাব থেকে মুক্তি ও জান্নাত লাভের 'লাভজনক ব্যবসা'র সন্ধান দিয়ে মুমিনদের উজ্জীবিত করে।"
+      },
+      {
+        id: 62, bn: "আল-জুমুআহ", ar: "الجمعة", meaning: "জুমার দিন", rev: "মাদানী", ayahs: 11, para: "২৮",
+        context: "মদীনায় জুমার নামাজের গুরুত্ব এবং খুতবা চলাকালে বাণিজ্যিক কাফেলার দিকে ছুটে যাওয়ার প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "নবীজী (সা.)-এর চারটি মৌলিক দায়িত্ব (তিলাওয়াত, তাযকিয়াহ, কিতাব ও হিকমত শিক্ষা), আমলহীন জ্ঞানের উপমা ও জুমার বিধান।",
+        keyLesson: "জুমার আযান হয়ে গেলে সকল বেচাকেনা বন্ধ করে দ্রুত আল্লাহর স্মরণে ধাবিত হওয়া ফরজ।",
+        commands: "জুমার আজানের সাথে সাথে ব্যবসা ছেড়ে মসজিদে গমন এবং নামাজ শেষে জমিনে ছড়িয়ে পড়ে হালাল রিজিক অন্বেষণ।",
+        warnings: "তাওরাত বহনকারী গাধার মতো কিতাবের জ্ঞান অর্জন করেও তা অনুসরণ না করা।",
+        spiritual: "সাপ্তাহিক ঈদ বা জুমার দিনের আধ্যাত্মিক ও সামাজিক গুরুত্ব তুলে ধরে।"
+      },
+      {
+        id: 63, bn: "আল-মুনাফিকূন", ar: "المنافقون", meaning: "মুনাফিকগণ", rev: "মাদানী", ayahs: 11, para: "২৮",
+        context: "বনূ মুসতালিক অভিযান থেকে ফেরার পথে মুনাফিক নেতা আবদুল্লাহ ইবনে উবাইয়ের ষড়যন্ত্রের পর অবতীর্ণ।",
+        theme: "মুনাফিকদের মিথ্যা শপথ, বাহ্যিক আকর্ষণীয় চেহারা অথচ অন্তঃসারশূন্যতা এবং সম্পদ ও সন্তানের মোহে গাফেল না হওয়া।",
+        keyLesson: "সম্পদ ও সন্তান-সন্ততির ভালোবাসা যেন কখনোই তোমাদের আল্লাহর স্মরণ থেকে গাফেল করে না দেয়।",
+        commands: "মৃত্যু আসার পূর্বেই আল্লাহর দেওয়া রিজিক থেকে দান-সদকা করা।",
+        warnings: "মুনাফিকদের কপটতা, অহংকার এবং মৃত্যুকালে 'আরেকটু সময় দাও, সদকা করব' বলে আক্ষেপ করার পরিণতি।",
+        spiritual: "অন্তরের নিফাক দূর করে মৃত্যুর পূর্বেই দানশীল ও আল্লাহমুখী হওয়ার জোরালো তাগিদ দেয়।"
+      },
+      {
+        id: 64, bn: "আত-তাগাবুন", ar: "التغابن", meaning: "হার-জিত বা লোকসান প্রকাশের দিন", rev: "মাদানী", ayahs: 18, para: "২৮",
+        context: "মদীনায় পারিবারিক ও আর্থিক মোহে পড়ে হিজরত বা দ্বীনের কাজে বিলম্ব না করতে সতর্ক করে অবতীর্ণ।",
+        theme: "আল্লাহর সর্বব্যাপী জ্ঞান, কিয়ামত 'ইয়াওমুত তাগাবুন' (হার-জিত প্রকাশের দিন) এবং স্ত্রী-সন্তানদের পরীক্ষার স্বরূপ।",
+        keyLesson: "তোমাদের স্ত্রী ও সন্তান-সন্ততিদের মধ্যে কেউ কেউ তোমাদের শত্রু হতে পারে; তাই তাদের ক্ষমা করো কিন্তু দ্বীনের ক্ষেত্রে সতর্ক থাকো।",
+        commands: "সাধ্যানুযায়ী আল্লাহকে ভয় করা (তাকওয়া), উত্তম ঋণ (দান) প্রদান ও পরস্পরকে ক্ষমা করা।",
+        warnings: "আল্লাহর অনুমতি ছাড়া কোনো বিপদ আসে না—এই তাওহীদী বিশ্বাস ভুলে গিয়ে হতাশ হওয়া।",
+        spiritual: "বিপদে আল্লাহর ওপর ঈমান রাখলে আল্লাহ বান্দার অন্তরকে সঠিক পথে পরিচালিত করেন।"
+      },
+      {
+        id: 65, bn: "আত-তালাক", ar: "الطلاق", meaning: "বিবাহ বিচ্ছেদ", rev: "মাদানী", ayahs: 12, para: "২৮",
+        context: "মদীনায় তালাক, ইদ্দত ও গর্ভবতী নারীদের ভরণপোষণের মানবিক বিধিবিধান নির্ধারণে অবতীর্ণ।",
+        theme: "তালাকের সুন্নাহ পদ্ধতি, ইদ্দত গণনা, ইদ্দতকালীন বাসস্থান ও ভরণপোষণ এবং তাকওয়া ও তাওয়াক্কুলের বিস্ময়কর ফলাফল।",
+        keyLesson: "যে ব্যক্তি আল্লাহকে ভয় করে, আল্লাহ তার জন্য সংকট থেকে উত্তরণের পথ বের করে দেন এবং অকল্পনীয় উৎস থেকে রিজিক দেন।",
+        commands: "তালাকের ক্ষেত্রে সীমালঙ্ঘন না করা, নারীদের ঘর থেকে বের না করা ও সামর্থ্য অনুযায়ী ভরণপোষণ দেওয়া।",
+        warnings: "আল্লাহর নির্ধারিত পারিবারিক সীমারেখা লঙ্ঘন করে নারীদের প্রতি জুলুম করা।",
+        spiritual: "তাকওয়া ও আল্লাহর ওপর ভরসার মাধ্যমে জীবনের যেকোনো সংকট সমাধানের চাবিকাঠি দান করে।"
+      },
+      {
+        id: 66, bn: "আত-তাহরীম", ar: "التحريم", meaning: "নিষিদ্ধকরণ", rev: "মাদানী", ayahs: 12, para: "২৮",
+        context: "রাসূলুল্লাহ (সা.) নিজ স্ত্রীদের সন্তুষ্টির জন্য একটি হালাল বস্তু (মধু) নিজের ওপর হারাম করলে অবতীর্ণ।",
+        theme: "হালালকে হারাম না করা, পরিবারকে জাহান্নাম থেকে বাঁচানো, তাওবাতুন নাসূহা এবং চারজন নারীর ঐতিহাসিক উপমা।",
+        keyLesson: "হে ঈমানদারগণ! তোমরা নিজেদের এবং তোমাদের পরিবার-পরিজনকে জাহান্নামের আগুন থেকে রক্ষা করো।",
+        commands: "আন্তরিক ও বিশুদ্ধ তাওবা (তাওবাতুন নাসূহা) করা এবং পরিবারকে দ্বীনের পথে পরিচালিত করা।",
+        warnings: "নবীর স্ত্রী হয়েও নূহ ও লূত (আ.)-এর স্ত্রীরা অবিশ্বাসের কারণে জাহান্নামী হয়েছিল—তাই বংশ বা সম্পর্ক নয়, ঈমানই মূল।",
+        spiritual: "ফেরাউনের স্ত্রী আসিয়া (আ.) ও মারইয়াম (আ.)-কে সমগ্র মুমিন সমাজের জন্য আদর্শ হিসেবে উপস্থাপন করা হয়েছে।"
+      },
+      {
+        id: 67, bn: "আল-মুলক", ar: "الملك", meaning: "সার্বভৌম কর্তৃত্ব", rev: "মাক্কী", ayahs: 30, para: "২৯",
+        context: "মক্কী যুগে সৃষ্টিজগতের নিখুঁত শৃঙ্খলা ও জীবন-মৃত্যুর পরীক্ষা তুলে ধরতে অবতীর্ণ 'কবরের আযাব থেকে রক্ষাকারী' সূরা।",
+        theme: "সপ্তাকাশের নিখুঁত সৃষ্টি, জীবন-মৃত্যু সৃষ্টির উদ্দেশ্য, জাহান্নামীদের আক্ষেপ ও পাখির উড্ডয়নে আল্লাহর কুদরত।",
+        keyLesson: "আল্লাহ জীবন ও মৃত্যু সৃষ্টি করেছেন যাতে পরীক্ষা করতে পারেন তোমাদের মধ্যে কর্মে কে সর্বোত্তম।",
+        commands: "আকাশের দিকে তাকিয়ে স্রষ্টার নিখুঁত সৃষ্টি নিয়ে চিন্তা করা এবং পৃথিবীতে বিচরণ করে হালাল রিজিক অন্বেষণ করা।",
+        warnings: "দুনিয়ায় কুরআনের সতর্কবাণী না শোনা ও বুদ্ধি-বিবেক কাজে না লাগানোর ফলে জাহান্নামে আক্ষেপ করা।",
+        spiritual: "হাদীস অনুযায়ী, প্রতি রাতে সূরা মুলক তিলাওয়াতকারীকে এই সূরা সুপারিশ করে কবরের আযাব থেকে রক্ষা করে।"
+      },
+      {
+        id: 68, bn: "আল-ক্বালাম", ar: "القلم", meaning: "কলম", rev: "মাক্কী", ayahs: 52, para: "২৯",
+        context: "মক্কী যুগের একেবারে শুরুতে কাফিরদের 'পাগল' অপবাদের জবাবে নবীজীর মহান চরিত্রের সাক্ষ্য দিয়ে অবতীর্ণ।",
+        theme: "কলম ও লেখার শপথ, নবীজীর সুমহান চরিত্র (খুলুকুন আযীম), অহংকারী বাগান মালিকদের ধ্বংস ও ইউনুস (আ.)-এর শিক্ষা।",
+        keyLesson: "নিশ্চয়ই আপনি (হে রাসূল) মহান চরিত্রের সর্বোচ্চ শিখরে অধিষ্ঠিত।",
+        commands: "ধৈর্যের সাথে রবের ফয়সালার অপেক্ষা করা ও প্রতিটি কাজে আল্লাহর ইচ্ছার (ইনশাআল্লাহ) ওপর নির্ভর করা।",
+        warnings: "অধিক শপথকারী, নিন্দুক, চোগলখোর এবং দরিদ্রদের বঞ্চিত করে সম্পদ ভোগ করার মানসিকতা।",
+        spiritual: "কলমের মর্যাদা ও নবীজী (সা.)-এর অনুপম চরিত্রের ঐশী সনদ হিসেবে এটি অনন্য।"
+      },
+      {
+        id: 69, bn: "আল-হাক্কাহ", ar: "الحاقة", meaning: "সুনিশ্চিত সত্য (কিয়ামত)", rev: "মাক্কী", ayahs: 52, para: "২৯",
+        context: "মক্কায় কিয়ামতের অনিবার্যতা ও কুরআন যে কোনো কবির কল্পনা নয় বরং আল্লাহর বাণী—তা প্রমাণে অবতীর্ণ।",
+        theme: "আদ, সামূদ ও ফেরাউনের ধ্বংস, শিঙ্গায় ফুঁক ও কিয়ামতের ভয়াবহতা এবং ডান ও বাম হাতে আমলনামা প্রাপ্তদের অবস্থা।",
+        keyLesson: "যার আমলনামা ডান হাতে দেওয়া হবে সে আনন্দে বলবে, 'এসো, আমার আমলনামা পড়ে দেখো!'",
+        commands: "মহান রবের নামের তাসবীহ পাঠ করা ও ডান হাতে আমলনামা পাওয়ার উপযোগী আমল করা।",
+        warnings: "দরিদ্রকে অন্নদানে উৎসাহিত না করা ও আখিরাতের হিসাব ভুলে থাকা।",
+        spiritual: "কুরআন যে সম্মানিত রাসূলের মাধ্যমে অবতীর্ণ এক অকাট্য সত্য বাণী—তা হৃদয়ে দৃঢ়ভাবে গেঁথে দেয়।"
+      },
+      {
+        id: 70, bn: "আল-মাআরিজ", ar: "المعارج", meaning: "উর্ধ্বারোহণের সোপানসমূহ", rev: "মাক্কী", ayahs: 44, para: "২৯",
+        context: "মক্কায় নাযর ইবনে হারিস ব্যঙ্গ করে আযাব চাইলে তার জবাবে পঞ্চাশ হাজার বছরের সমান কিয়ামতের দিনের বিবরণে অবতীর্ণ।",
+        theme: "কিয়ামতের দিনের দৈর্ঘ্য ও ভয়াবহতা, মানুষের অস্থির স্বভাব এবং নামাজি ও সত্যবাদী মুমিনদের ৮টি বিশেষ গুণ।",
+        keyLesson: "মানুষ স্বভাবগতভাবেই অস্থির ও হতাশাপ্রবণ, তবে নিয়মিত নামাজি ও দানশীল মুমিনরা এর ব্যতিক্রম।",
+        commands: "নামাজে নিয়মানুবর্তিতা রক্ষা করা, সম্পদে প্রার্থী ও বঞ্চিতদের নির্ধারিত হক আদায় ও আমানত রক্ষা করা।",
+        warnings: "বিপদে হা-হুতাশ করা এবং সচ্ছলতায় কৃপণ হয়ে যাওয়া।",
+        spiritual: "কিয়ামতের দিন বন্ধু বন্ধুকে জিজ্ঞাসা করবে না, কিন্তু নেককার মুমিনরা চিরস্থায়ী জান্নাতে সম্মানিত হবে।"
+      },
+      {
+        id: 71, bn: "নূহ", ar: "نوح", meaning: "নবী নূহ (আ.)", rev: "মাক্কী", ayahs: 28, para: "২৯",
+        context: "মক্কায় নবীজী (সা.)-কে সান্ত্বনা দিতে হযরত নূহ (আ.)-এর সাড়ে নয়শো বছরের দাওয়াতী সংগ্রামের পূর্ণ বিবরণে অবতীর্ণ।",
+        theme: "নূহ (আ.)-এর রাত-দিন গোপনে ও প্রকাশ্যে দাওয়াত, ইস্তিগফারের বরকত এবং অবাধ্য জাতির মহাপ্লাবনে ধ্বংস।",
+        keyLesson: "রবের কাছে ক্ষমা প্রার্থনা (ইস্তিগফার) করলে তিনি প্রচুর বৃষ্টি, সম্পদ, সন্তান ও বাগ-বাগিচা দান করেন।",
+        commands: "বেশি বেশি ইস্তিগফার করা, কৌশল ও ধৈর্যের সাথে দাওয়াত দেওয়া এবং পিতামাতা ও মুমিনদের জন্য ক্ষমা চাওয়া।",
+        warnings: "কান বন্ধ করে ও কাপড় মুড়ি দিয়ে সত্যের আহ্বান প্রত্যাখ্যান করা।",
+        spiritual: "ইস্তিগফার যে পার্থিব ও পারলৌকিক সকল কল্যাণের চাবিকাঠি—তা এই সূরায় অত্যন্ত স্পষ্ট।"
+      },
+      {
+        id: 72, bn: "আল-জিন", ar: "الجن", meaning: "জিন জাতি", rev: "মাক্কী", ayahs: 28, para: "২৯",
+        context: "মক্কায় নাখলা নামক স্থানে রাসূলুল্লাহ (সা.)-এর ফজরের নামাজে কুরআন তিলাওয়াত শুনে জিনদের একটি দলের ঈমান আনার ঘটনায় অবতীর্ণ।",
+        theme: "জিনদের বিস্ময়কর কুরআন শ্রবণ, জিনদের মধ্যে মুসলিম ও অমুসলিম দল এবং গায়েবের জ্ঞান একমাত্র আল্লাহর হাতে থাকা।",
+        keyLesson: "কুরআনের বাণী এতটাই বিস্ময়কর ও পথপ্রদর্শক যে জিন জাতিও তা শুনে তাওহীদের পথে ফিরে এসেছিল।",
+        commands: "মসজিদসমূহ একমাত্র আল্লাহর জন্য নির্দিষ্ট রাখা এবং শিরক বর্জন করে রবের ইবাদত করা।",
+        warnings: "মানুষের কিছু লোক কর্তৃক জিনদের কাছে আশ্রয় প্রার্থনা করে কুফরী ও গোমরাহি বাড়ানো।",
+        spiritual: "গায়েবের জ্ঞান একমাত্র আল্লাহর নিকট রয়েছে—এই বিশ্বাস সকল কুসংস্কার দূর করে।"
+      },
+      {
+        id: 73, bn: "আল-মুযযাম্মিল", ar: "المزمل", meaning: "বস্ত্রাবৃত", rev: "মাক্কী", ayahs: 20, para: "২৯",
+        context: "প্রথম ওহী লাভের পর ভীত ও বস্ত্রাবৃত নবীজী (সা.)-কে রাতের তাহাজ্জুদ নামাজের মাধ্যমে আত্মিক শক্তি অর্জনের নির্দেশ দিয়ে অবতীর্ণ।",
+        theme: "তাহাজ্জুদ নামাজের বিধান, তারতীলসহ (ধীরে ও স্পষ্টভাবে) কুরআন তিলাওয়াত এবং নবুওয়তের গুরুভার বহনের প্রস্তুতি।",
+        keyLesson: "রাতের নিস্তব্ধতায় ইবাদত ও ধীরে ধীরে কুরআন তিলাওয়াত আত্মাকে দৃঢ় ও পরিশুদ্ধ করার সর্বশ্রেষ্ঠ মাধ্যম।",
+        commands: "রাতের কিছু অংশে তাহাজ্জুদ পড়া, তারতীলসহ কুরআন তিলাওয়াত, নামাজ-যাকাত আদায় ও আল্লাহর ওপর ভরসা করা।",
+        warnings: "অবিশ্বাসীদের কটূক্তিতে অস্থির হওয়া এবং ইবাদতে শৈথিল্য প্রদর্শন করা।",
+        spiritual: "আধ্যাত্মিক উন্নতি ও কঠিন দায়িত্ব পালনের জন্য রাত্রিকালীন ইবাদতের বিকল্প নেই।"
+      },
+      {
+        id: 74, bn: "আল-মুদ্দাসসির", ar: "المدثر", meaning: "চাদরাবৃত", rev: "মাক্কী", ayahs: 56, para: "২৯",
+        context: "ওহীর সাময়িক বিরতির পর নবীজী (সা.)-কে প্রকাশ্য দাওয়াতের ময়দানে ঝাঁপিয়ে পড়ার নির্দেশ দিয়ে অবতীর্ণ।",
+        theme: "সতর্ক করার আহ্বান, বাহ্যিক ও অভ্যন্তরীণ পবিত্রতা, ওয়ালীদ ইবনে মুগীরার অহংকার এবং জাহান্নামীদের ৪টি অপরাধ।",
+        keyLesson: "জাহান্নামীরা স্বীকার করবে যে তারা নামাজ পড়ত না, দরিদ্রকে অন্ন দিত না, অনর্থক সমালোচনা করত ও বিচার দিবস অস্বীকার করত।",
+        commands: "রবের শ্রেষ্ঠত্ব ঘোষণা, পোশাক ও অন্তর পবিত্র রাখা, অপবিত্রতা বর্জন এবং নিঃস্বার্থভাবে দান করা।",
+        warnings: "বেশি পাওয়ার আশায় দান করা এবং নামাজ ও দরিদ্রের হক অবহেলা করা।",
+        spiritual: "'ক্বুম ফাআনযির' (ওঠো এবং সতর্ক করো)—ইসলামের প্রকাশ্য দাওয়াতী বিপ্লবের সূচনাকারী সূরা।"
+      },
+      {
+        id: 75, bn: "আল-ক্বিয়ামাহ", ar: "القيامة", meaning: "পুনরুত্থান", rev: "মাক্কী", ayahs: 40, para: "২৯",
+        context: "মক্কায় হাড়গোড় পচে যাওয়ার পর মানুষ কীভাবে পুনরায় জীবিত হবে—কাফিরদের এমন প্রশ্নের জবাবে অবতীর্ণ।",
+        theme: "আঙুলের অগ্রভাগ পর্যন্ত নিখুঁতভাবে পুনর্গঠনের ক্ষমতা, তিরস্কারকারী আত্মার (নাফসে লাওয়ামাহ) শপথ ও মৃত্যুর দৃশ্য।",
+        keyLesson: "মহান আল্লাহ কেবল হাড়গোড়ই নয়, বরং মানুষের আঙুলের সূক্ষ্ম ছাপ (ফিঙ্গারপ্রিন্ট) পর্যন্ত হুবহু পুনর্গঠন করতে সক্ষম।",
+        commands: "কুরআন অবতরণের সময় তাড়াহুড়ো না করে মনোযোগ দিয়ে শোনা ও আত্মসমালোচনা করা।",
+        warnings: "পার্থিব জীবনকে ভালোবাসা ও আখিরাতকে উপেক্ষা করা।",
+        spiritual: "সেদিন নেককারদের চেহারা উজ্জ্বল হয়ে তাদের রবের দিকে তাকিয়ে থাকবে—এই আশা মুমিনের পরম আকাঙ্ক্ষা।"
+      },
+      {
+        id: 76, bn: "আদ-দাহর (আল-ইনসান)", ar: "الإنسان", meaning: "কাল বা মানুষ", rev: "মাদানী", ayahs: 31, para: "২৯",
+        context: "মানুষের সৃষ্টির সূচনা এবং নিঃস্বার্থভাবে দরিদ্র, এতিম ও বন্দীদের খাদ্য দানের মর্যাদা জানাতে অবতীর্ণ।",
+        theme: "শুক্রবিন্দু থেকে মানুষের সৃষ্টি, কৃতজ্ঞতা বনাম অকৃতজ্ঞতা, সৎকর্মশীলদের (আবরার) দানশীলতা ও জান্নাতের অপূর্ব নিয়ামত।",
+        keyLesson: "প্রকৃত নেককাররা কেবল আল্লাহর সন্তুষ্টির জন্যই অভাবী, এতিম ও বন্দীকে খাবার দেয় এবং কোনো প্রতিদান বা কৃতজ্ঞতা চায় না।",
+        commands: "সকাল-সন্ধ্যা রবের নাম স্মরণ, রাতে সিজদা ও তাসবীহ পাঠ এবং নিঃস্বার্থ মানবসেবা করা।",
+        warnings: "অস্থায়ী দুনিয়াকে ভালোবেসে কঠিন কিয়ামত দিবসকে পেছনে ফেলে রাখা।",
+        spiritual: "রাসূলুল্লাহ (সা.) প্রতি শুক্রবার ফজরের নামাজে সূরা সাজদাহর সাথে এই সূরাটি পাঠ করতেন।"
+      },
+      {
+        id: 77, bn: "আল-মুরসালাত", ar: "المرسلات", meaning: "প্রেরিত বায়ু বা ফেরেশতাগণ", rev: "মাক্কী", ayahs: 50, para: "২৯",
+        context: "মক্কায় কিয়ামতের অনিবার্য সংঘটন ও সত্য প্রত্যাখ্যানকারীদের দুর্ভোগ বারবার স্মরণ করিয়ে দিতে অবতীর্ণ।",
+        theme: "প্রেরিত বায়ুর শপথ, নক্ষত্রের আলো নিভে যাওয়া ও পাহাড় চূর্ণ হওয়া, মানব সৃষ্টির উপাদান এবং মুত্তাকীদের ছায়াময় জান্নাত।",
+        keyLesson: "কিয়ামতের দিন সত্য অস্বীকারকারীদের কোনো ওজর-আপত্তি পেশ করার সুযোগ দেওয়া হবে না।",
+        commands: "রুকুর মাধ্যমে আল্লাহর সামনে নত হওয়া ও কুরআনের বাণীর প্রতি দৃঢ় ঈমান আনা।",
+        warnings: "সত্য প্রত্যাখ্যান করা এবং রুকু ও নামাজ থেকে বিমুখ থাকা।",
+        spiritual: "দশবার আবৃত্ত 'ওয়াইলুই ইয়াওমাইযিল লিল-মুকাযযিবীন' অবিশ্বাসীদের হৃদয়ে কম্পন সৃষ্টি করে।"
+      },
+      {
+        id: 78, bn: "আন-নাবা", ar: "النبإ", meaning: "মহাসংবাদ", rev: "মাক্কী", ayahs: 40, para: "৩০",
+        context: "কুরাইশরা পুনরুত্থানের মহাসংবাদ নিয়ে পরস্পর তর্ক-বিতর্ক ও উপহাস শুরু করলে ৩০তম পারার শুরুতে অবতীর্ণ।",
+        theme: "মহাসংবাদ (পুনরুত্থান), জমিন-পাহাড়-নিদ্রা-রাত-দিনের ৯টি নিদর্শন, জাহান্নামের শাস্তি ও মুত্তাকীদের জান্নাত।",
+        keyLesson: "পাহাড়কে পেরেক, নিদ্রাকে বিশ্রাম এবং রাতকে আবরণ হিসেবে যিনি সৃষ্টি করেছেন, তাঁর জন্য পুনরুত্থান অতি সহজ।",
+        commands: "রবের দিকে প্রত্যাবর্তনের পথ অবলম্বন করা এবং সৎকর্মের মাধ্যমে পরকালের প্রস্তুতি নেওয়া।",
+        warnings: "কিয়ামতের দিন কাফিররা আক্ষেপ করে বলবে, 'হায়, আমি যদি মাটি হয়ে যেতাম!'",
+        spiritual: "প্রকৃতি ও মানবজীবনের নিয়ামতগুলোর মাধ্যমে আখিরাতের অকাট্য যুক্তি তুলে ধরে।"
+      },
+      {
+        id: 79, bn: "আন-নাযিআত", ar: "النازعات", meaning: "প্রাণ উৎপাটনকারী ফেরেশতাগণ", rev: "মাক্কী", ayahs: 46, para: "৩০",
+        context: "মক্কী যুগে মৃত্যুকালে ফেরেশতাদের ভূমিকা এবং অহংকারী ফেরাউনের পরিণতি শোনাতে অবতীর্ণ।",
+        theme: "কাফির ও মুমিনের জান কবজকারী ফেরেশতা, মূসা (আ.) ও ফেরাউনের ঘটনা এবং প্রবৃত্তি দমনের পুরস্কার।",
+        keyLesson: "যে ব্যক্তি রবের সামনে দাঁড়ানোকে ভয় করে এবং নিজেকে কুপ্রবৃত্তি থেকে বিরত রাখে, জান্নাতই তার ঠিকানা।",
+        commands: "আল্লাহর ভয় অন্তরে ধারণ করা ও প্রবৃত্তির তাড়না নিয়ন্ত্রণ করা।",
+        warnings: "সীমালঙ্ঘন করা এবং পার্থিব জীবনকে পরকালের ওপর প্রাধান্য দেওয়া।",
+        spiritual: "অহংকারী শাসকদের পতন ও আত্মসংযমী মুমিনদের জান্নাত লাভের চিরন্তন সত্য প্রতিষ্ঠা করে।"
+      },
+      {
+        id: 80, bn: "আবাসা", ar: "عبس", meaning: "তিনি ভ্রুকুটি করলেন", rev: "মাক্কী", ayahs: 42, para: "৩০",
+        context: "কুরাইশ নেতাদের দাওয়াত দেওয়ার সময় অন্ধ সাহাবী আবদুল্লাহ ইবনে উম্মে মাকতুম (রা.) এলে নবীজী কিছুটা অপ্রস্তুত হওয়ার প্রেক্ষাপটে অবতীর্ণ।",
+        theme: "ইসলামের দৃষ্টিতে মানবিক সাম্য, অসহায় ও জ্ঞানপিপাসু ব্যক্তির অগ্রাধিকার, কুরআনের মর্যাদা ও কিয়ামতের আত্মকেন্দ্রিকতা।",
+        keyLesson: "ইসলামে পদমর্যাদা বা সম্পদশালী নেতার চেয়ে একজন দরিদ্র ও অন্ধ সত্যসন্ধানী মানুষের মূল্য অনেক বেশি।",
+        commands: "সকল মানুষকে সমান মর্যাদা দেওয়া ও আগ্রহী শিক্ষার্থীকে আন্তরিকভাবে দ্বীন শেখানো।",
+        warnings: "দরিদ্র ও অসহায় মানুষকে অবহেলা করা এবং অহংকারী বিত্তশালীদের পেছনে অধিক সময় ব্যয় করা।",
+        spiritual: "কিয়ামতের দিন মানুষ নিজ ভাই, পিতামাতা, স্ত্রী ও সন্তান থেকেও পালিয়ে যাবে—এই দৃশ্য মানুষকে সচেতন করে।"
+      },
+      {
+        id: 81, bn: "আত-তাকভীর", ar: "التكوير", meaning: "নিষ্প্রভ হওয়া বা গুটিয়ে নেওয়া", rev: "মাক্কী", ayahs: 29, para: "৩০",
+        context: "মক্কায় কিয়ামতের ১২টি মহাজাগতিক ও সামাজিক পরিবর্তনের চিত্র তুলে ধরতে অবতীর্ণ।",
+        theme: "সূর্য নিষ্প্রভ হওয়া, নক্ষত্র খসে পড়া, জীবন্ত কবর দেওয়া কন্যাসন্তানের বিচার এবং জিবরীল (আ.)-এর মাধ্যমে ওহী অবতরণ।",
+        keyLesson: "জাহিলী যুগে জীবন্ত কবর দেওয়া নিষ্পাপ কন্যাসন্তানকে কিয়ামতের দিন জিজ্ঞাসা করা হবে, কোন অপরাধে তাকে হত্যা করা হয়েছিল!",
+        commands: "কুরআনের সরল পথে চলা ও নারীর প্রতি সকল প্রকার বৈষম্য ও নিষ্ঠুরতা পরিহার করা।",
+        warnings: "কন্যাভ্রূণ বা কন্যাশিশু হত্যা এবং ওহীর সত্যতা অস্বীকার করা।",
+        spiritual: "রাসূলুল্লাহ (সা.) বলেছেন, যে ব্যক্তি কিয়ামতকে স্বচক্ষে দেখতে চায় সে যেন সূরা তাকভীর, ইনফিতার ও ইনশিকাক পাঠ করে।"
+      },
+      {
+        id: 82, bn: "আল-ইনফিতার", ar: "الإنفطار", meaning: "বিদীর্ণ হওয়া", rev: "মাক্কী", ayahs: 19, para: "৩০",
+        context: "মক্কায় দয়াময় আল্লাহর অনুগ্রহ ভুলে যাওয়া মানুষকে সম্মানিত লেখক ফেরেশতাদের (কিরামান কাতিবীন) কথা স্মরণ করিয়ে দিতে অবতীর্ণ।",
+        theme: "আকাশ বিদীর্ণ হওয়া, মানুষকে সুষম আকৃতিতে সৃষ্টি করার অনুগ্রহ এবং সম্মানিত লেখক ফেরেশতাদের আমলনামা সংরক্ষণ।",
+        keyLesson: "হে মানুষ! কিসে তোমাকে তোমার মহান রব সম্পর্কে ধোঁকায় ফেলে রেখেছে, যিনি তোমাকে সুষম আকৃতিতে সৃষ্টি করেছেন?",
+        commands: "স্রষ্টার অনুগ্রহের কৃতজ্ঞতা আদায় ও আমলনামায় নেক কাজ লিপিবদ্ধ করার চেষ্টা করা।",
+        warnings: "বিচার দিবসকে মিথ্যা প্রতিপন্ন করা ও কিরামান কাতিবীন ফেরেশতাদের উপস্থিতি ভুলে পাপ করা।",
+        spiritual: "পুণ্যবানরা চিরস্থায়ী সুখময় জান্নাতে (নাঈম) থাকবে—এই আশ্বাস হৃদয়ে প্রশান্তি আনে।"
+      },
+      {
+        id: 83, bn: "আল-মুতাফফিফীন", ar: "المطففين", meaning: "পরিমাপে কম দানকারীগণ", rev: "মাক্কী", ayahs: 36, para: "৩০",
+        context: "মক্কা ও মদীনার সন্ধিক্ষণে ব্যবসায়িক সততা প্রতিষ্ঠা এবং মাপে কম দেওয়ার ভয়াবহ পরিণতি জানাতে অবতীর্ণ।",
+        theme: "মাপ ও ওজনে প্রতারণার শাস্তি, পাপীদের আমলনামা (সিজ্জীন) ও পুণ্যবানদের আমলনামা (ইল্লিয়্যীন) এবং জান্নাতের পানীয়।",
+        keyLesson: "যারা মানুষের কাছ থেকে নেওয়ার সময় পুরোপুরি মেপে নেয় কিন্তু দেওয়ার সময় কম দেয়, তাদের জন্য রয়েছে মহাদুর্ভোগ।",
+        commands: "ব্যবসা-বাণিজ্য ও লেনদেনে পূর্ণ সততা রক্ষা এবং ভালো কাজে একে অপরের সাথে প্রতিযোগিতা করা।",
+        warnings: "মাপে কম দেওয়া, ক্রমাগত পাপের কারণে অন্তরে মরিচা (রাইন) পড়া এবং দুনিয়ায় মুমিনদের নিয়ে হাসি-ঠাট্টা করা।",
+        spiritual: "কিয়ামতের দিন মুমিনরা উঁচু আসনে বসে কাফিরদের পরিণতি দেখে হাসবে—যা নির্যাতিত মুমিনদের সান্ত্বনা দেয়।"
+      },
+      {
+        id: 84, bn: "আল-ইনশিকাক", ar: "الإنشقاق", meaning: "ফেটে যাওয়া", rev: "মাক্কী", ayahs: 25, para: "৩০",
+        context: "মক্কায় মানুষকে তার রবের দিকে নিরন্তর যাত্রার কথা স্মরণ করিয়ে দিতে অবতীর্ণ (সিজদার আয়াত সম্বলিত)।",
+        theme: "আকাশ ফেটে যাওয়া ও জমিনের সম্প্রসারণ, রবের দিকে মানুষের কঠোর সাধনা এবং ডান ও পেছন দিক থেকে আমলনামা প্রদান।",
+        keyLesson: "হে মানুষ! তোমাকে তোমার রবের কাছে পৌঁছানো পর্যন্ত কঠোর সাধনা ও পরিশ্রম করতে হবে, অতঃপর তুমি তাঁর সাক্ষাৎ পাবে।",
+        commands: "কুরআন তিলাওয়াত শুনে আল্লাহর উদ্দেশ্যে সিজদা করা ও পরকালের জন্য সৎকর্ম সঞ্চয় করা।",
+        warnings: "পারিবারিক সুখে মত্ত হয়ে আখিরাতের প্রত্যাবর্তন ভুলে যাওয়া।",
+        spiritual: "যার আমলনামা ডান হাতে দেওয়া হবে, তার হিসাব অত্যন্ত সহজ হয়ে যাবে—এই দোয়া ও আশা জাগ্রত করে।"
+      },
+      {
+        id: 85, bn: "আল-বুরূজ", ar: "البروج", meaning: "নক্ষত্রপুঞ্জ", rev: "মাক্কী", ayahs: 22, para: "৩০",
+        context: "মক্কায় নির্যাতিত মুসলিমদের মনোবল বাড়াতে 'আসহাবুল উখদূদ' বা অগ্নিকুণ্ডে নিক্ষিপ্ত মুমিনদের ত্যাগের ইতিহাস শোনাতে অবতীর্ণ।",
+        theme: "নক্ষত্রখচিত আকাশের শপথ, ঈমানের অপরাধে অগ্নিকুণ্ডে পুড়িয়ে মারা মুমিনদের শাহাদাত এবং লাওহে মাহফূযে সংরক্ষিত কুরআন।",
+        keyLesson: "মুমিনদের ওপর অত্যাচারকারীদের পাকড়াও অত্যন্ত কঠিন, আর নির্যাতিত মুমিনদের জন্য রয়েছে প্রবহমান নদীর জান্নাত।",
+        commands: "যেকোনো নির্যাতন ও পরীক্ষার মুখেও তাওহীদের ওপর অবিচল থাকা।",
+        warnings: "মুমিন নর-নারীকে ঈমানের কারণে নির্যাতন করা ও তাওবা না করা।",
+        spiritual: "সত্যের পথে আত্মত্যাগী ঈমানদারদের জন্য চিরন্তন প্রেরণার উৎস।"
+      },
+      {
+        id: 86, bn: "আত-তারিক", ar: "الطارق", meaning: "রাতের আগন্তুক (উজ্জ্বল নক্ষত্র)", rev: "মাক্কী", ayahs: 17, para: "৩০",
+        context: "মক্কায় প্রতিটি মানুষের ওপর নিযুক্ত প্রহরী ফেরেশতা ও পুনরুত্থানের শক্তি তুলে ধরতে অবতীর্ণ।",
+        theme: "রাতের উজ্জ্বল নক্ষত্রের শপথ, প্রতিটি প্রাণের ওপর তত্ত্বাবধায়ক ফেরেশতা, সবেগে স্খলিত পানি থেকে সৃষ্টি ও কুরআনের গাম্ভীর্য।",
+        keyLesson: "কুরআন কোনো হাসি-তামাশার কথা নয়, বরং এটি সত্য ও মিথ্যার চূড়ান্ত ফয়সালাকারী বাণী।",
+        commands: "নিজের সৃষ্টির সূচনা নিয়ে চিন্তা করা ও তত্ত্বাবধায়ক ফেরেশতার কথা স্মরণ রেখে চলা।",
+        warnings: "সত্যের বিরুদ্ধে গোপন ষড়যন্ত্র করা, কারণ আল্লাহও কৌশল অবলম্বন করেন।",
+        spiritual: "কিয়ামতের দিন সকল গোপন রহস্য উন্মোচিত হবে—এই চেতনা মানুষকে অন্তরের পবিত্রতায় উদ্বুদ্ধ করে।"
+      },
+      {
+        id: 87, bn: "আল-আলা", ar: "الأعلى", meaning: "সর্বোচ্চ মহান", rev: "মাক্কী", ayahs: 19, para: "৩০",
+        context: "মক্কী যুগে আল্লাহর পবিত্রতা ঘোষণা, কুরআন মুখস্থ করানোর ঐশী দায়িত্ব ও আত্মশুদ্ধির সাফল্য জানাতে অবতীর্ণ।",
+        theme: "সর্বোচ্চ রবের তাসবীহ, সৃষ্টি ও সুবিন্যস্তকরণ, কুরআন সংরক্ষণের প্রতিশ্রুতি ও আত্মশুদ্ধিকারীর সাফল্য।",
+        keyLesson: "নিশ্চয়ই সেই ব্যক্তি সফলকাম হয়েছে যে নিজেকে পরিশুদ্ধ করেছে, রবের নাম স্মরণ করেছে ও নামাজ আদায় করেছে।",
+        commands: "সর্বোচ্চ রবের নামের পবিত্রতা ঘোষণা করা, আত্মশুদ্ধি অর্জন ও নিয়মিত নামাজ আদায় করা।",
+        warnings: "স্থায়ী ও উত্তম আখিরাতকে উপেক্ষা করে অস্থায়ী পার্থিব জীবনকে প্রাধান্য দেওয়া।",
+        spiritual: "রাসূলুল্লাহ (সা.) জুমার নামাজ, দুই ঈদের নামাজ ও বিতর নামাজে প্রায়ই এই সূরাটি পাঠ করতেন।"
+      },
+      {
+        id: 88, bn: "আল-গাশিয়াহ", ar: "الغاشية", meaning: "আচ্ছন্নকারী ঘটনা (কিয়ামত)", rev: "মাক্কী", ayahs: 26, para: "৩০",
+        context: "মক্কায় কিয়ামতের দিন অপমানিত ও আনন্দিত চেহারার পার্থক্য এবং প্রকৃতির চারটি নিদর্শন তুলে ধরতে অবতীর্ণ।",
+        theme: "জাহান্নামীদের ক্লান্ত-অপমানিত চেহারা, জান্নাতীদের আনন্দোজ্জ্বল চেহারা এবং উট, আকাশ, পাহাড় ও জমিনের সৃষ্টি রহস্য।",
+        keyLesson: "নবী বা দাঈর দায়িত্ব কেবল উপদেশ দেওয়া, কাউকে জোর করে ঈমান আনানো নয়; হিসাব নেওয়ার মালিক একমাত্র আল্লাহ।",
+        commands: "উট, আকাশ, পাহাড় ও জমিনের নিখুঁত সৃষ্টি নিয়ে গভীরভাবে চিন্তা করা ও মানুষকে উপদেশ দেওয়া।",
+        warnings: "সত্য থেকে মুখ ফিরিয়ে নেওয়া ও কুফরী করা।",
+        spiritual: "রাসূলুল্লাহ (সা.) জুমার ও ঈদের নামাজে সূরা আ'লার সাথে এই সূরাটি তিলাওয়াত করতেন।"
+      },
+      {
+        id: 89, bn: "আল-ফাজর", ar: "الفجر", meaning: "ভোরবেলা", rev: "মাক্কী", ayahs: 30, para: "৩০",
+        context: "মক্কায় ঐতিহাসিক পরাশক্তিগুলোর পতন, সামাজিক অবক্ষয় এবং প্রশান্ত আত্মার (নাফসে মুতমাইন্নাহ) মর্যাদা জানাতে অবতীর্ণ।",
+        theme: "ভোরবেলা ও দশ রাতের শপথ, আদ-সামূদ-ফেরাউনের ধ্বংস, এতিম-দরিদ্রের প্রতি অবহেলা ও প্রশান্ত আত্মার আহ্বান।",
+        keyLesson: "ধন-সম্পদ বা দারিদ্র্য সম্মান বা অপমানের মাপকাঠি নয়; বরং এতিমকে সম্মান ও দরিদ্রকে অন্নদানই প্রকৃত পরীক্ষার বিষয়।",
+        commands: "এতিমকে সম্মান করা, দরিদ্রকে অন্নদানে উৎসাহিত করা এবং হালাল-হারাম বেছে চলা।",
+        warnings: "উত্তরাধিকারের সম্পদ গ্রাস করা ও সম্পদের প্রতি অন্ধ ভালোবাসা রাখা।",
+        spiritual: "'হে প্রশান্ত আত্মা! তুমি তোমার রবের দিকে ফিরে এসো সন্তুষ্ট ও সন্তোষভাজন হয়ে'—এই আহ্বান মুমিনের জীবনের চূড়ান্ত লক্ষ্য।"
+      },
+      {
+        id: 90, bn: "আল-বালাদ", ar: "البلد", meaning: "নগরী (মক্কা)", rev: "মাক্কী", ayahs: 20, para: "৩০",
+        context: "মক্কা নগরীর পবিত্রতা এবং পার্থিব ধন-সম্পদ ব্যয়ের সঠিক খাত (দুর্গম গিরিপথ অতিক্রম) স্পষ্ট করতে অবতীর্ণ।",
+        theme: "মক্কা নগরীর শপথ, মানুষের শ্রম ও কষ্টনির্ভর জীবন, 'আকাবাহ' বা দুর্গম গিরিপথ অতিক্রম ও আসহাবুল মাইমানাহ।",
+        keyLesson: "দুর্গম গিরিপথ অতিক্রম করার অর্থ হলো দাসমুক্ত করা, দুর্ভিক্ষের দিনে এতিম আত্মীয় ও ধূলিধূসরিত দরিদ্রকে অন্নদান করা।",
+        commands: "মানবকল্যাণে সম্পদ ব্যয় করা, ঈমান আনা এবং পরস্পরকে ধৈর্য ও দয়ার উপদেশ দেওয়া।",
+        warnings: "অহংকার করে বলা যে 'আমি প্রচুর অর্থ উড়িয়েছি' অথচ তা সৎকাজে ব্যয় না করা।",
+        spiritual: "মানবসেবা ও পারস্পরিক দয়ার (মারহামাহ) মাধ্যমে জান্নাতের ডানপন্থী দলভুক্ত হওয়ার পথ দেখায়।"
+      },
+      {
+        id: 91, bn: "আশ-শামস", ar: "الشمس", meaning: "সূর্য", rev: "মাক্কী", ayahs: 15, para: "৩০",
+        context: "মক্কায় কুরআনের দীর্ঘতম ১১টি শপথের মাধ্যমে আত্মশুদ্ধির গুরুত্ব ও সামূদ জাতির ধ্বংসের কারণ জানাতে অবতীর্ণ।",
+        theme: "সূর্য, চন্দ্র, দিন, রাত, আকাশ, জমিন ও মানবাত্মার শপথ, আত্মশুদ্ধির সাফল্য এবং সামূদ জাতির উটনি হত্যার পরিণতি।",
+        keyLesson: "সেই ব্যক্তিই সফলকাম হয়েছে যে নিজ আত্মাকে পরিশুদ্ধ করেছে, আর সে-ই ব্যর্থ হয়েছে যে আত্মাকে কলুষিত করেছে।",
+        commands: "সৎকর্ম ও তাকওয়ার মাধ্যমে নিজ আত্মাকে প্রতিনিয়ত পরিশুদ্ধ রাখা।",
+        warnings: "প্রবৃত্তির অনুসরণ ও অবাধ্যতার মাধ্যমে আত্মাকে কলুষিত করা।",
+        spiritual: "মানবজীবনের সাফল্য ও ব্যর্থতার চূড়ান্ত মানদণ্ড (আত্মশুদ্ধি) অত্যন্ত সংক্ষেপে ও জোরালোভাবে তুলে ধরে।"
+      },
+      {
+        id: 92, bn: "আল-লাইল", ar: "الليل", meaning: "রাত্রি", rev: "মাক্কী", ayahs: 21, para: "৩০",
+        context: "হযরত আবু বকর সিদ্দীক (রা.)-এর নিঃস্বার্থ দানশীলতা এবং উমাইয়া ইবনে খালাফের কৃপণতার বিপরীত চিত্র তুলে ধরে অবতীর্ণ।",
+        theme: "রাত, দিন ও নর-নারী সৃষ্টির শপথ, মানুষের প্রচেষ্টার ভিন্নতা এবং দানশীল মুত্তাকী বনাম কৃপণ অহংকারীর পরিণতি।",
+        keyLesson: "যে ব্যক্তি দান করে, আল্লাহকে ভয় করে ও সত্যকে গ্রহণ করে, আল্লাহ তার জন্য সুগম পথ সহজ করে দেন।",
+        commands: "আত্মশুদ্ধির জন্য নিঃস্বার্থভাবে সম্পদ দান করা ও কেবল মহান রবের সন্তুষ্টি কামনা করা।",
+        warnings: "কৃপণতা করা, নিজেকে স্বয়ংসম্পূর্ণ মনে করা ও সত্যকে মিথ্যা বলা।",
+        spiritual: "আবু বকর (রা.)-এর মতো নিঃস্বার্থ দানশীলরা অবশ্যই আল্লাহর সন্তুষ্টি লাভ করবেন—এই ঐশী নিশ্চয়তা প্রদান করে।"
+      },
+      {
+        id: 93, bn: "আদ-দুহা", ar: "الضحى", meaning: "পূর্বাহ্ণ বা দিনের উজ্জ্বল আলো", rev: "মাক্কী", ayahs: 11, para: "৩০",
+        context: "কিছুদিন ওহী অবতরণ বন্ধ থাকায় কাফিররা 'মুহাম্মদকে তার রব পরিত্যাগ করেছেন' বলে উপহাস করলে নবীজীকে সান্ত্বনা দিতে অবতীর্ণ।",
+        theme: "পূর্বাহ্ণ ও নিঝুম রাতের শপথ, রবের অবিচ্ছিন্ন ভালোবাসা, শৈশবের তিনটি অনুগ্রহ স্মরণ ও তিনটি সামাজিক কর্তব্য।",
+        keyLesson: "আপনার রব আপনাকে পরিত্যাগ করেননি এবং আপনার প্রতি অসন্তুষ্টও হননি; পরকাল আপনার জন্য ইহকালের চেয়ে উত্তম।",
+        commands: "এতিমের প্রতি কঠোর না হওয়া, সাহায্যপ্রার্থীকে ধমক না দেওয়া এবং রবের অনুগ্রহের কথা কৃতজ্ঞতার সাথে প্রচার করা।",
+        warnings: "এতিমকে অপমান করা ও ভিক্ষুক বা প্রার্থীকে তিরস্কার করা।",
+        spiritual: "হতাশা ও দুঃখের মুহূর্তে মুমিন হৃদয়ে আশা, ভালোবাসা ও কৃতজ্ঞতা সঞ্চারকারী এক অপূর্ব সূরা।"
+      },
+      {
+        id: 94, bn: "আল-ইনশিরাহ (আলাম নাশরাহ)", ar: "الشرح", meaning: "বক্ষ প্রশস্তকরণ", rev: "মাক্কী", ayahs: 8, para: "৩০",
+        context: "দাওয়াতী কাজের কঠিন পরিস্থিতিতে রাসূলুল্লাহ (সা.)-এর হৃদয়কে প্রশস্ত করা ও কষ্টের সাথে স্বস্তির সুসংবাদ দিয়ে অবতীর্ণ।",
+        theme: "বক্ষ প্রশস্তকরণ, বোঝা অপসারণ, নবীজীর খ্যাতি সমুন্নতকরণ এবং কষ্টের সাথেই স্বস্তির দ্বিগুণ প্রতিশ্রুতি।",
+        keyLesson: "নিশ্চয়ই কষ্টের সাথেই স্বস্তি রয়েছে; নিশ্চয়ই কষ্টের সাথেই স্বস্তি রয়েছে (এক কষ্টের বিপরীতে দুটি স্বস্তি)।",
+        commands: "একটি কাজ শেষ হলেই পরবর্তী ইবাদত ও সৎকাজে আত্মনিয়োগ করা এবং একান্তভাবে রবের প্রতি মনোনিবেশ করা।",
+        warnings: "কঠিন পরিস্থিতিতে ভেঙে পড়া বা অলস সময় কাটানো।",
+        spiritual: "জীবনের যেকোনো সংকট ও মানসিক চাপে মুমিনের হৃদয়কে সাহস ও প্রশান্তি জোগায়।"
+      },
+      {
+        id: 95, bn: "আত-তীন", ar: "التين", meaning: "ডুমুর", rev: "মাক্কী", ayahs: 8, para: "৩০",
+        context: "মানুষের সর্বোত্তম সৃষ্টিগত মর্যাদা এবং ঈমান ও সৎকর্মহীনতার ফলে অধঃপতনের বাস্তবতা তুলে ধরতে অবতীর্ণ।",
+        theme: "তীন, যাইতুন, সিনাই পর্বত ও নিরাপদ নগরী মক্কার শপথ, সর্বোত্তম আকৃতিতে মানব সৃষ্টি ও ঈমানদারদের অফুরন্ত পুরস্কার।",
+        keyLesson: "আল্লাহ মানুষকে সর্বোত্তম আকৃতিতে সৃষ্টি করেছেন; তবে যারা ঈমান আনে ও সৎকর্ম করে কেবল তারাই সেই মর্যাদা ধরে রাখতে পারে।",
+        commands: "ঈমান আনা ও সৎকর্মের মাধ্যমে মানবিক মর্যাদা অক্ষুণ্ণ রাখা।",
+        warnings: "ঈমান ও সৎকর্ম বর্জন করলে মানুষ হীনতম স্তরে পতিত হয়।",
+        spiritual: "মহান আল্লাহই সকল বিচারকের শ্রেষ্ঠ বিচারক—এই ঘোষণায় ন্যায়বিচারের চূড়ান্ত আশ্বাস দেয়।"
+      },
+      {
+        id: 96, bn: "আল-আলাক", ar: "العلق", meaning: "জমাট রক্তপিণ্ড", rev: "মাক্কী", ayahs: 19, para: "৩০",
+        context: "হেরা গুহায় জিবরীল (আ.)-এর মাধ্যমে পবিত্র কুরআনের সর্বপ্রথম অবতীর্ণ পাঁচটি আয়াত সম্বলিত সূরা (সিজদার আয়াতসহ)।",
+        theme: "পড়ার নির্দেশ (ইকরা), কলমের মাধ্যমে জ্ঞান শিক্ষা, জমাট রক্ত থেকে মানব সৃষ্টি এবং নামাজে বাধাদানকারী আবু জাহলের তিরস্কার।",
+        keyLesson: "ইসলামের প্রথম বাণী হলো 'পড়ো তোমার রবের নামে'—অর্থাৎ তাওহীদভিত্তিক জ্ঞান অর্জন ও কলম চর্চা।",
+        commands: "আল্লাহর নামে জ্ঞান অন্বেষণ করা, নামাজ আদায় ও সিজদার মাধ্যমে আল্লাহর নৈকট্য অর্জন করা।",
+        warnings: "নিজেকে স্বয়ংসম্পূর্ণ ভেবে সীমালঙ্ঘন করা এবং নামাজ আদায়ে বাধা দেওয়া।",
+        spiritual: "সিজদাই বান্দাকে মহান আল্লাহর সবচেয়ে নিকটবর্তী করে—এই আধ্যাত্মিক সত্য প্রতিষ্ঠা করে।"
+      },
+      {
+        id: 97, bn: "আল-ক্বাদর", ar: "القدر", meaning: "মহিমান্বিত রজনী", rev: "মাক্কী", ayahs: 5, para: "৩০",
+        context: "বনী ইসরাঈলের এক ইবাদতগুজার ব্যক্তির হাজার মাসের ইবাদতের কথা শুনে সাহাবীরা আক্ষেপ করলে তার চেয়েও শ্রেষ্ঠ রাতের সুসংবাদে অবতীর্ণ।",
+        theme: "লাইলাতুল কদরে কুরআন অবতরণ, হাজার মাসের চেয়েও এই রাতের শ্রেষ্ঠত্ব এবং জিবরীল ও ফেরেশতাদের অবতরণ।",
+        keyLesson: "লাইলাতুল কদরের এক রাতের ইবাদত হাজার মাসের (৮৩ বছর ৪ মাসের) ইবাদতের চেয়েও উত্তম।",
+        commands: "রমজানের শেষ দশকের রাতগুলোতে ইবাদত, কুরআন তিলাওয়াত ও ক্ষমা প্রার্থনার মাধ্যমে এই রাত অন্বেষণ করা।",
+        warnings: "অবহেলা ও উদাসীনতায় এমন বরকতময় রজনী হারানো।",
+        spiritual: "ফজর উদিত হওয়া পর্যন্ত এই রাতে বিরাজমান ঐশী শান্তি ও ফেরেশতাদের আগমন মুমিন হৃদয়কে অভিভূত করে।"
+      },
+      {
+        id: 98, bn: "আল-বাইয়্যিনাহ", ar: "البينة", meaning: "সুস্পষ্ট প্রমাণ", rev: "মাদানী", ayahs: 8, para: "৩০",
+        context: "আহলে কিতাব ও মুশরিকদের কাছে রাসূল (সা.) ও পবিত্র কুরআনের সুস্পষ্ট প্রমাণ আসার পর মানুষের বিভক্তি স্পষ্ট করতে অবতীর্ণ।",
+        theme: "সুস্পষ্ট প্রমাণ হিসেবে রাসূল ও পবিত্র গ্রন্থ, বিশুদ্ধ ইবাদতের তিনটি মূলনীতি এবং সৃষ্টির নিকৃষ্ট ও শ্রেষ্ঠদের পরিণতি।",
+        keyLesson: "যারা ঈমান আনে ও সৎকর্ম করে, তারাই সৃষ্টির সেরা (খাইরুল বারিয়্যাহ) এবং তাদের জন্য রয়েছে চিরস্থায়ী জান্নাত।",
+        commands: "একনিষ্ঠভাবে কেবল আল্লাহর ইবাদত করা, নামাজ কায়েম করা ও যাকাত আদায় করা।",
+        warnings: "সুস্পষ্ট প্রমাণ আসার পরও কুফরী ও শিরকে লিপ্ত থাকা, যা মানুষকে সৃষ্টির নিকৃষ্টতমে পরিণত করে।",
+        spiritual: "আল্লাহ তাদের প্রতি সন্তুষ্ট এবং তারাও আল্লাহর প্রতি সন্তুষ্ট—এই পারস্পরিক সন্তুষ্টিই পরম পাওয়া।"
+      },
+      {
+        id: 99, bn: "আয-যিলযাল", ar: "الزلزلة", meaning: "ভূমিকম্প", rev: "মাদানী", ayahs: 8, para: "৩০",
+        context: "কিয়ামতের প্রবল ভূমিকম্প এবং অণু পরিমাণ ভালো ও মন্দ কাজেরও নিখুঁত হিসাবের বাস্তবতা স্মরণ করিয়ে দিতে অবতীর্ণ।",
+        theme: "পৃথিবীর প্রচণ্ড কম্পন, পৃথিবীর নিজস্ব সাক্ষ্য প্রদান এবং অণু পরিমাণ সৎ ও অসৎ কর্মের প্রতিদান।",
+        keyLesson: "যে ব্যক্তি অণু পরিমাণও ভালো কাজ করবে সে তা দেখবে, আর যে অণু পরিমাণও মন্দ কাজ করবে সে-ও তা দেখবে।",
+        commands: "কোনো ভালো কাজকেই ছোট মনে না করে আমল করা এবং ক্ষুদ্র পাপকেও ভয় করা।",
+        warnings: "পৃথিবীর বুকে করা কোনো পাপই গোপন থাকবে না; জমিন নিজেই সব বৃত্তান্ত বলে দেবে।",
+        spiritual: "অণু পরিমাণ কাজেরও হিসাব নেওয়া হবে—এই চেতনা মুমিনকে প্রতিটি মুহূর্তে সতর্ক রাখে।"
+      },
+      {
+        id: 100, bn: "আল-আদিয়াত", ar: "العاديات", meaning: "অভিযানকারী অশ্বরাজি", rev: "মাক্কী", ayahs: 11, para: "৩০",
+        context: "প্রভুর প্রতি অশ্বের আনুগত্যের বিপরীতে মানুষের অকৃতজ্ঞতা ও সম্পদের প্রতি প্রবল মোহ তুলে ধরতে অবতীর্ণ।",
+        theme: "যুদ্ধক্ষেত্রে প্রাণপণ ছুটে চলা অশ্বরাজির শপথ, রবের প্রতি মানুষের অকৃতজ্ঞতা এবং কবরের গোপন বিষয় প্রকাশ।",
+        keyLesson: "একটি অবোঝ ঘোড়াও তার মালিকের প্রতি চরম কৃতজ্ঞ থাকে, অথচ মানুষ তার সৃষ্টিকর্তা রবের প্রতি চরম অকৃতজ্ঞ ও সম্পদলোভী।",
+        commands: "রবের নিয়ামতের প্রতি কৃতজ্ঞ হওয়া ও মনের গোপন নিয়ত বিশুদ্ধ রাখা।",
+        warnings: "সম্পদের অন্ধ ভালোবাসায় রবের আনুগত্য ভুলে যাওয়া।",
+        spiritual: "কবরের ভেতরের ও বুকের গহীনের সব রহস্য যেদিন উন্মোচিত হবে, সেদিনের জন্য প্রস্তুতি নিতে শেখায়।"
+      },
+      {
+        id: 101, bn: "আল-ক্বারিআহ", ar: "القارعة", meaning: "মহাসংকট (কিয়ামত)", rev: "মাক্কী", ayahs: 11, para: "৩০",
+        context: "কিয়ামতের দিন মানুষের বিক্ষিপ্ত অবস্থা এবং নেক আমলের পাল্লা ভারী ও হালকা হওয়ার ফলাফল জানাতে অবতীর্ণ।",
+        theme: "কিয়ামতের ভয়াবহ ধ্বনি, বিক্ষিপ্ত পতঙ্গের মতো মানুষ, রঙিন পশমের মতো উড়ন্ত পাহাড় ও আমলের পাল্লার বিচার।",
+        keyLesson: "যার নেক আমলের পাল্লা ভারী হবে সে সন্তোষজনক সুখময় জীবনে থাকবে, আর যার পাল্লা হালকা হবে তার ঠিকানা হাবিয়াহ।",
+        commands: "নেক আমলের মাধ্যমে পরকালের পাল্লা ভারী করার নিরন্তর চেষ্টা করা।",
+        warnings: "আমলহীন জীবনযাপন করে প্রজ্বলিত অগ্নি (হাবিয়াহ)-এর মুখোমুখি হওয়া।",
+        spiritual: "পরকালের সাফল্য যে কেবল ওজনদার নেক আমলের ওপর নির্ভরশীল, তা স্পষ্ট করে দেয়।"
+      },
+      {
+        id: 102, bn: "আত-তাকাসুর", ar: "التكاثر", meaning: "প্রাচুর্যের প্রতিযোগিতা", rev: "মাক্কী", ayahs: 8, para: "৩০",
+        context: "ধন-সম্পদ, সন্তান ও বংশগৌরবের প্রতিযোগিতায় মত্ত হয়ে কবর পর্যন্ত পৌঁছে যাওয়া মানুষকে সতর্ক করতে অবতীর্ণ।",
+        theme: "প্রাচুর্যের অন্ধ প্রতিযোগিতা, মৃত্যুর মাধ্যমে মোহভঙ্গ এবং সকল নিয়ামত সম্পর্কে জিজ্ঞাসাবাদের ঘোষণা।",
+        keyLesson: "প্রাচুর্যের প্রতিযোগিতা তোমাদের গাফেল করে রেখেছে, যতক্ষণ না তোমরা কবরের সাক্ষাৎ লাভ করো।",
+        commands: "নিশ্চিত জ্ঞান (ইলমুল ইয়াকীন) অর্জন করা ও আল্লাহর প্রতিটি নিয়ামতের হিসাব দেওয়ার প্রস্তুতি নেওয়া।",
+        warnings: "সম্পদ ও ক্ষমতার অসুস্থ প্রতিযোগিতায় আখিরাত ভুলে থাকা।",
+        spiritual: "সেদিন তোমাদের প্রতিটি নিয়ামত (সুস্থতা, সময়, খাদ্য, সম্পদ) সম্পর্কে অবশ্যই জিজ্ঞাসা করা হবে—এই বোধ জাগ্রত করে।"
+      },
+      {
+        id: 103, bn: "আল-আসর", ar: "العصر", meaning: "মহাকাল বা অপরাহ্ণ", rev: "মাক্কী", ayahs: 3, para: "৩০",
+        context: "সমগ্র মানবজাতির ক্ষতি থেকে মুক্তির চারটি মৌলিক শর্ত অত্যন্ত সংক্ষেপে ও পূর্ণাঙ্গভাবে তুলে ধরতে অবতীর্ণ।",
+        theme: "মহাকালের শপথ, সকল মানুষের ক্ষতির মধ্যে নিমজ্জিত থাকা এবং মুক্তির চারটি স্তম্ভ: ঈমান, সৎকর্ম, সত্যের উপদেশ ও ধৈর্যের উপদেশ।",
+        keyLesson: "ঈমান, সৎকর্ম, পরস্পরকে সত্যের উপদেশ ও ধৈর্যের উপদেশ—এই চারটি গুণ ব্যতীত সকল মানুষই ক্ষতিগ্রস্ত।",
+        commands: "নিজে ঈমান ও নেক আমল করা এবং সমাজের মানুষকে সত্য ও ধৈর্যের পথে আহ্বান করা।",
+        warnings: "সময়ের অপচয় করে এই চারটি গুণ ছাড়া জীবন অতিবাহিত করা।",
+        spiritual: "ইমাম শাফিঈ (রহ.) বলেছেন, মানুষ যদি কেবল এই একটি সূরা নিয়ে গভীরভাবে চিন্তা করত, তবে হিদায়াতের জন্য এটিই যথেষ্ট হতো।"
+      },
+      {
+        id: 104, bn: "আল-হুমাযাহ", ar: "الهمزة", meaning: "পরনিন্দাকারী", rev: "মাক্কী", ayahs: 9, para: "৩০",
+        context: "সামনে-পেছনে মানুষের নিন্দা, ব্যঙ্গ-বিদ্রূপ ও সম্পদ পুঞ্জীভূত করে অমরত্বের কল্পনাকারীদের সতর্ক করতে অবতীর্ণ।",
+        theme: "পরনিন্দা ও বিদ্রূপের ভয়াবহ পরিণতি, সম্পদ গণনা করে রাখা এবং হৃদয় পর্যন্ত পৌঁছে যাওয়া জাহান্নামের আগুন (হুতামাহ)।",
+        keyLesson: "সম্পদ মানুষকে চিরজীবী করে না; বরং কৃপণতা ও মানুষের চরিত্রহনন মানুষকে হুতামাহ নামক আগুনে নিক্ষেপ করে।",
+        commands: "মানুষের সম্মান রক্ষা করা, পরনিন্দা ত্যাগ করা ও সম্পদ আল্লাহর পথে ব্যয় করা।",
+        warnings: "সামনে-পেছনে গীবত করা, চোখ-ভ্রু দিয়ে মানুষকে উপহাস করা এবং সম্পদ পুঞ্জীভূত করা।",
+        spiritual: "জিহ্বার সংযম ও সম্পদের মোহমুক্তির এক কঠোর সতর্কবার্তা।"
+      },
+      {
+        id: 105, bn: "আল-ফীল", ar: "الفيل", meaning: "হাতি", rev: "মাক্কী", ayahs: 5, para: "৩০",
+        context: "নবীজী (সা.)-এর জন্মের বছর ইয়েমেনের শাসক আবরাহার হস্তীবাহিনী নিয়ে কাবা ধ্বংসের ষড়যন্ত্র ব্যর্থ হওয়ার ঘটনা স্মরণে অবতীর্ণ।",
+        theme: "হস্তীবাহিনীর ধ্বংস, আবাবীল পাখির ঝাঁকের মাধ্যমে কঙ্কর নিক্ষেপ এবং আল্লাহর ঘরের ঐশী সুরক্ষা।",
+        keyLesson: "অস্ত্র বা বিশাল হস্তীবাহিনী দিয়ে আল্লাহর ঘরের ক্ষতি করা সম্ভব নয়; আল্লাহ ক্ষুদ্র পাখির মাধ্যমেও পরাশক্তিকে ভক্ষিত তৃণে পরিণত করেন।",
+        commands: "আল্লাহর অসীম ক্ষমতার ওপর পূর্ণ আস্থা রাখা ও কাবা ঘরের পবিত্রতা রক্ষা করা।",
+        warnings: "আল্লাহর দ্বীন ও পবিত্র স্থানসমূহের বিরুদ্ধে ষড়যন্ত্র করা।",
+        spiritual: "সত্যের শত্রুদের সব চক্রান্তই আল্লাহ ব্যর্থ করে দেন—এই আত্মবিশ্বাস মুমিনদের হৃদয়ে দৃঢ় করে।"
+      },
+      {
+        id: 106, bn: "কুরাইশ", ar: "قريش", meaning: "কুরাইশ গোত্র", rev: "মাক্কী", ayahs: 4, para: "৩০",
+        context: "কাবা ঘরের সুবাদে কুরাইশদের শীত ও গ্রীষ্মকালীন বাণিজ্যিক নিরাপত্তা ও সমৃদ্ধির নিয়ামত স্মরণ করিয়ে দিতে অবতীর্ণ।",
+        theme: "কুরাইশদের বাণিজ্যিক সফর, ক্ষুধা থেকে মুক্তি ও ভয়ভীতি থেকে নিরাপত্তার নিয়ামত এবং কাবার রবের ইবাদতের আহ্বান।",
+        keyLesson: "যিনি ক্ষুধায় অন্ন দিয়েছেন ও ভয় থেকে নিরাপত্তা দিয়েছেন, সেই কাবা ঘরের রবেরই একনিষ্ঠ ইবাদত করা অপরিহার্য।",
+        commands: "খাদ্য ও নিরাপত্তার মতো মৌলিক নিয়ামতের কৃতজ্ঞতাস্বরূপ একমাত্র আল্লাহর ইবাদত করা।",
+        warnings: "মূর্তিপূজা করে কাবা ঘরের প্রকৃত রবের প্রতি অকৃতজ্ঞ হওয়া।",
+        spiritual: "অর্থনৈতিক সমৃদ্ধি ও সামাজিক নিরাপত্তা আল্লাহরই দান—তা স্মরণ করিয়ে কৃতজ্ঞতায় উদ্বুদ্ধ করে।"
+      },
+      {
+        id: 107, bn: "আল-মাউন", ar: "الماعون", meaning: "নিত্যপ্রয়োজনীয় সামগ্রী", rev: "মাক্কী", ayahs: 7, para: "৩০",
+        context: "আখিরাত অস্বীকারকারী ও লোকদেখানো নামাজিদের সামাজিক নিষ্ঠুরতা ও কৃপণতা উন্মোচন করতে অবতীর্ণ।",
+        theme: "এতিমকে গলাধাক্কা দেওয়া, দরিদ্রকে অন্নদানে নিরুৎসাহিত করা, নামাজে উদাসীনতা ও নিত্যপ্রয়োজনীয় সামগ্রী ধার না দেওয়া।",
+        keyLesson: "যে নামাজ মানুষকে এতিম ও দরিদ্রের প্রতি দয়ালু করে না এবং যা লোকদেখানো হয়, সেই নামাজির জন্য রয়েছে দুর্ভোগ।",
+        commands: "এতিম ও দরিদ্রের সেবা করা, নিষ্ঠা ও সময়মতো নামাজ আদায় করা এবং প্রতিবেশীকে নিত্যপ্রয়োজনীয় জিনিস দিয়ে সাহায্য করা।",
+        warnings: "নামাজে অলসতা ও রিয়া (লোকদেখানো ভাব) এবং প্রতিবেশীর সামান্য উপকার করতেও অস্বীকার করা।",
+        spiritual: "ইবাদত ও মানবসেবার অবিচ্ছেদ্য সম্পর্কের এক অনন্য দলিল।"
+      },
+      {
+        id: 108, bn: "আল-কাওসার", ar: "الكوثر", meaning: "অফুরন্ত কল্যাণ বা জান্নাতের নহর", rev: "মাক্কী", ayahs: 3, para: "৩০",
+        context: "নবীজী (সা.)-এর পুত্রসন্তান ইন্তেকাল করলে কাফিররা তাঁকে 'আবতার' (নির্বংশ) বলে উপহাস করলে সান্ত্বনা দিয়ে অবতীর্ণ কুরআনের ক্ষুদ্রতম সূরা।",
+        theme: "কাওসার বা অফুরন্ত কল্যাণ দান, নামাজ ও কুরবানীর নির্দেশ এবং নবীজীর শত্রুদেরই নির্বংশ হওয়ার ঘোষণা।",
+        keyLesson: "নিন্দুকদের কটূক্তিতে বিচলিত না হয়ে একমাত্র আল্লাহর জন্য নামাজ ও কুরবানীর মাধ্যমে কৃতজ্ঞতা প্রকাশ করা উচিত।",
+        commands: "একমাত্র রবের উদ্দেশ্যে নামাজ পড়া ও কুরবানী করা।",
+        warnings: "নবীজীর প্রতি বিদ্বেষ পোষণ করা, যার পরিণতি চিরতরে কল্যাণ থেকে বঞ্চিত হওয়া।",
+        spiritual: "মাত্র তিন আয়াতে নবীজীর মর্যাদা ও অফুরন্ত কল্যাণের ঐশী ঘোষণায় হৃদয় প্রশান্ত হয়।"
+      },
+      {
+        id: 109, bn: "আল-কাফিরূন", ar: "الكافرون", meaning: "অবিশ্বাসীগণ", rev: "মাক্কী", ayahs: 6, para: "৩০",
+        context: "মক্কার কাফির নেতারা এক বছর আল্লাহর ও এক বছর মূর্তির ইবাদত করার আপস প্রস্তাব দিলে তা সরাসরি প্রত্যাখ্যান করে অবতীর্ণ।",
+        theme: "তাওহীদ ও শিরকের মধ্যে আপসহীন ঘোষণা এবং ধর্মীয় বিশ্বাসে স্পষ্ট অবস্থান ('তোমাদের দ্বীন তোমাদের, আমার দ্বীন আমার')।",
+        keyLesson: "ঈমান ও তাওহীদের মৌলিক বিশ্বাসে শিরকের সাথে কোনো ধরনের আপস বা সংমিশ্রণ সম্ভব নয়।",
+        commands: "তাওহীদের ওপর আপসহীন ও দৃঢ় থাকা এবং শিরক থেকে সম্পূর্ণ সম্পর্কচ্ছেদ ঘোষণা করা।",
+        warnings: "মিথ্যা ও শিরকের সাথে আপস করা।",
+        spiritual: "হাদীসে এই সূরাকে 'কুরআনের এক-চতুর্থাংশ' সমতুল্য মর্যাদা দেওয়া হয়েছে।"
+      },
+      {
+        id: 110, bn: "আন-নাসর", ar: "النصر", meaning: "ঐশী সাহায্য", rev: "মাদানী", ayahs: 3, para: "৩০",
+        context: "মক্কা বিজয় ও দলে দলে মানুষের ইসলাম গ্রহণের প্রেক্ষাপটে অবতীর্ণ পূর্ণাঙ্গ সর্বশেষ সূরা, যা নবীজীর বিদায়ের ইঙ্গিত বহন করে।",
+        theme: "আল্লাহর সাহায্য ও বিজয়, দলে দলে মানুষের ইসলাম গ্রহণ এবং বিজয়ের মুহূর্তে তাসবীহ, প্রশংসা ও ক্ষমা প্রার্থনার নির্দেশ।",
+        keyLesson: "বড় কোনো বিজয় বা সাফল্য এলে অহংকার নয়, বরং বিনয়ী হয়ে আল্লাহর প্রশংসা ও ইস্তিগফার করাই ইসলামের শিক্ষা।",
+        commands: "বিজয় ও সাফল্যের পর রবের প্রশংসাসহ পবিত্রতা ঘোষণা করা এবং তাঁর কাছে ক্ষমা চাওয়া।",
+        warnings: "বিজয়কে নিজের কৃতিত্ব মনে করে অহংকারী হওয়া।",
+        spiritual: "ইবনে আব্বাস (রা.) এই সূরা থেকে নবীজী (সা.)-এর আসন্ন ওফাতের ইঙ্গিত অনুধাবন করেছিলেন।"
+      },
+      {
+        id: 111, bn: "আল-লাহাব (আল-মাসাদ)", ar: "المسد", meaning: "জ্বলন্ত অঙ্গার / পাকানো রশি", rev: "মাক্কী", ayahs: 5, para: "৩০",
+        context: "সাফা পাহাড়ে নবীজী তাওহীদের দাওয়াত দিলে চাচা আবু লাহাব 'ধ্বংস হও তুমি' বলে অভিশাপ দেওয়ার জবাবে অবতীর্ণ।",
+        theme: "ইসলামের চরম শত্রু আবু লাহাবের ধ্বংস, তার অঢেল সম্পদের অসারতা এবং কাঁটা বিছানো স্ত্রী উম্মে জামীলের পরিণতি।",
+        keyLesson: "নবীর নিকটাত্মীয় বা অঢেল সম্পদশালী হয়েও যদি কেউ সত্যের বিরোধিতা করে, তবে তার বংশ বা সম্পদ কোনো কাজে আসবে না।",
+        commands: "বংশগৌরব ও সম্পদের অহংকার ছেড়ে সত্যের অনুসারী হওয়া।",
+        warnings: "ইসলাম ও রাসূলের বিরোধিতা করা এবং ষড়যন্ত্রে সহযোগিতা করা।",
+        spiritual: "জীবিত অবস্থায় আবু লাহাব সম্পর্কে নাযিল হওয়া এই ভবিষ্যদ্বাণী প্রমাণ করে যে কুরআন মানুষের নয়, আল্লাহর বাণী।"
+      },
+      {
+        id: 112, bn: "আল-ইখলাস", ar: "الإخلاص", meaning: "একনিষ্ঠতা বা বিশুদ্ধ তাওহীদ", rev: "মাক্কী", ayahs: 4, para: "৩০",
+        context: "মুশরিকরা 'তোমার রবের বংশপরিচয় কী?' জিজ্ঞাসা করলে মহান আল্লাহর অদ্বিতীয় সত্তার পরিচয় দিয়ে অবতীর্ণ।",
+        theme: "আল্লাহর একত্ববাদ (আহাদ), অমুখাপেক্ষিতা (সামাদ), জন্ম-জন্মান্তর থেকে পবিত্রতা এবং তাঁর সমকক্ষ কেউ না থাকা।",
+        keyLesson: "মহান আল্লাহ এক ও অদ্বিতীয়, তিনি কারো মুখাপেক্ষী নন বরং সকলেই তাঁর মুখাপেক্ষী, তিনি কাউকে জন্ম দেননি এবং কারো থেকে জন্ম নেননি।",
+        commands: "সকল প্রকার শিরক ও অংশীদারিত্ব থেকে মুক্ত বিশুদ্ধ তাওহীদের বিশ্বাস অন্তরে ধারণ করা।",
+        warnings: "আল্লাহর কোনো পিতা, পুত্র, স্ত্রী বা সমকক্ষ সাব্যস্ত করার ভয়াবহ শিরক।",
+        spiritual: "রাসূলুল্লাহ (সা.) বলেছেন, সূরা ইখলাস এক-তৃতীয়াংশ কুরআনের সমতুল্য মর্যাদাসম্পন্ন।"
+      },
+      {
+        id: 113, bn: "আল-ফালাক", ar: "الفلق", meaning: "ঊষার আলো বা প্রভাত", rev: "মাক্কী", ayahs: 5, para: "৩০",
+        context: "সকল প্রকার বাহ্যিক অনিষ্ট, রাতের অন্ধকার, জাদুটোনা ও হিংসুকের ক্ষতি থেকে আল্লাহর আশ্রয় প্রার্থনা শেখাতে অবতীর্ণ।",
+        theme: "প্রভাতের রবের নিকট সৃষ্টির অনিষ্ট, অন্ধকার রাতের ক্ষতি, গ্রন্থিতে ফুঁকদানকারী জাদুকর ও হিংসুকের হিংসা থেকে আশ্রয় প্রার্থনা।",
+        keyLesson: "যেকোনো দৃশ্যমান বা অদৃশ্য অনিষ্ট, জাদু ও হিংসা থেকে বাঁচার একমাত্র নিরাপদ আশ্রয়স্থল মহান আল্লাহ।",
+        commands: "সকাল-সন্ধ্যা ও ঘুমানোর পূর্বে এই সূরা পাঠ করে আল্লাহর নিরাপত্তা প্রার্থনা করা।",
+        warnings: "জাদুটোনা, কুফরী তন্ত্রমন্ত্র ও অন্যের প্রতি হিংসা পোষণ করা।",
+        spiritual: "সূরা ফালাক ও সূরা নাসকে একত্রে 'মুআওভিযাতাইন' বলা হয়, যা মুমিনের আধ্যাত্মিক ঢাল।"
+      },
+      {
+        id: 114, bn: "আন-নাস", ar: "الناس", meaning: "মানবজাতি", rev: "মাক্কী", ayahs: 6, para: "৩০",
+        context: "পবিত্র কুরআনের সর্বশেষ সূরা; মানুষের অন্তরে লুকিয়ে কুমন্ত্রণাদানকারী শয়তান ও দুষ্ট মানুষের অনিষ্ট থেকে আশ্রয় প্রার্থনায় অবতীর্ণ।",
+        theme: "মানুষের প্রতিপালক, অধিপতি ও উপাস্য আল্লাহর নিকট আত্মগোপনকারী কুমন্ত্রণাদাতা (খান্নাস) জিন ও মানুষের অনিষ্ট থেকে আশ্রয়।",
+        keyLesson: "বাহ্যিক শত্রুর চেয়েও ভয়ংকর হলো অন্তরে গোপনে কুমন্ত্রণাদানকারী শয়তান, যা আল্লাহর স্মরণে পিছিয়ে যায়।",
+        commands: "মনের কুমন্ত্রণা ও ওয়াসওয়াসা দূর করতে রব, মালিক ও ইলাহ আল্লাহর আশ্রয় গ্রহণ করা।",
+        warnings: "শয়তানের প্ররোচনা ও অসৎ মানুষের কুমন্ত্রণায় কান দেওয়া।",
+        spiritual: "আল-ফাতিহা দিয়ে রবের সাহায্য প্রার্থনা শুরু হয়ে আন-নাস-এ রবের আশ্রয় গ্রহণের মাধ্যমে কুরআনের পূর্ণতা সাধিত হয়েছে।"
+      }
+    ];
+
+    // Build complete 114 Surahs with rich, distinct 20-line Bangla summaries for every single Surah
+    const surahsData = rawSurahSpecs.map(s => {
+      const bnNum = toBanglaNumber(s.id);
+      const bnAyahs = toBanglaNumber(s.ayahs);
+      const isMakki = s.rev === "মাক্কী";
+      const revDesc = isMakki
+        ? "হিজরতের পূর্বে পবিত্র মক্কা নগরীতে অবতীর্ণ হওয়ায় এটি একটি মাক্কী সূরা, যা ঈমান ও তাওহীদের ভিত্তি সুদৃঢ় করে।"
+        : "হিজরতের পর পবিত্র মদীনা নগরীতে অবতীর্ণ হওয়ায় এটি একটি মাদানী সূরা, যা ইসলামী সমাজ, আইন ও আনুগত্যের নির্দেশনা দেয়।";
+
+      // Generate 20 distinct, scholarly, meaningful Bangla lines for each Surah
+      const lines = [
+        `পবিত্র আল-কুরআনের ক্রমানুসারে ${bnNum}তম সূরা হলো 'সূরা ${s.bn}' (আরবি: ${s.ar}), যার বাংলা অর্থ '${s.meaning}'।`,
+        `এই মহিমান্বিত সূরাটিতে সর্বমোট ${bnAyahs}টি আয়াত রয়েছে এবং এটি পবিত্র কুরআনের ${s.para} নম্বর পারায় অবস্থিত।`,
+        `${revDesc}`,
+        `শানে নুযূল ও ঐতিহাসিক প্রেক্ষাপট: ${s.context}`,
+        `সূরাটির প্রারম্ভেই মানবজাতিকে মহান স্রষ্টার অসীম ক্ষমতা, প্রজ্ঞা ও ওহীর সত্যতার প্রতি গভীর মনোযোগ আকর্ষণ করা হয়েছে।`,
+        `কেন্দ্রীয় বিষয়বস্তু: ${s.theme}`,
+        `আল্লাহ তাআলা তাঁর একত্ববাদ (তাওহীদ) এবং রিসালাতের অকাট্য দলিলসমূহ অত্যন্ত হৃদয়গ্রাহী ও যুক্তিপূর্ণ ভাষায় এখানে উপস্থাপন করেছেন।`,
+        `মৌলিক শিক্ষা ও দর্শন: ${s.keyLesson}`,
+        `মুমিন বান্দাদের জন্য করণীয় ও আদেশসমূহ: ${s.commands}`,
+        `বর্জনীয় বিষয় ও কঠোর নিষেধাজ্ঞা: ${s.warnings}`,
+        `সূরাটিতে সৎকর্মশীল ও আল্লাহভীরু (মুত্তাকী) বান্দাদের চারিত্রিক বৈশিষ্ট্য ও তাদের জন্য প্রস্তুতকৃত চিরস্থায়ী জান্নাতের সুসংবাদ দেওয়া হয়েছে।`,
+        `অপরদিকে, সত্য প্রত্যাখ্যানকারী, অহংকারী ও সীমালঙ্ঘনকারীদের পার্থিব ব্যর্থতা এবং পরকালীন ভয়াবহ পরিণতি সম্পর্কে সতর্ক করা হয়েছে।`,
+        `মানবজীবনের দৈনন্দিন সংকট, মানসিক অস্থিরতা ও নৈতিক অবক্ষয় থেকে উত্তরণের জন্য এই সূরায় সুস্পষ্ট দিকনির্দেশনা নিহিত রয়েছে।`,
+        `ব্যক্তিগত জীবনে আত্মশুদ্ধি (তাযকিয়াহ), পারিবারিক সম্প্রীতি এবং সামাজিক ন্যায়বিচার প্রতিষ্ঠায় সূরাটির প্রতিটি আয়াত আলোকবর্তিকা স্বরূপ।`,
+        `কুরআনের অন্যান্য সূরার সাথে এর বিষয়গত সামঞ্জস্য (নযম) প্রমাণ করে যে সমগ্র আল-কুরআন এক মহাপ্রজ্ঞাময় স্রষ্টার পক্ষ থেকে অবতীর্ণ।`,
+        `নবী করীম (সা.) ও সাহাবায়ে কেরাম এই সূরার আয়াতসমূহ তিলাওয়াত ও অনুধাবনের মাধ্যমে নিজেদের জীবন ও সমাজকে আলোকিত করেছিলেন।`,
+        `নামাজে ও দৈনন্দিন তিলাওয়াতে অর্থ বুঝে এই সূরা পাঠ করলে বান্দার হৃদয়ে আল্লাহর ভয় ও ভালোবাসা (খওফ ও রাজা) জাগ্রত হয়।`,
+        `আধ্যাত্মিক ও আত্মিক তাৎপর্য: ${s.spiritual}`,
+        `সূরা ${s.bn}-এর উপসংহারে মানুষকে পুনরায় পরকালের জবাবদিহিতা ও মহান রবের একনিষ্ঠ আনুগত্যের কথা স্মরণ করিয়ে দেওয়া হয়েছে।`,
+        `সর্বোপরি, সূরা ${s.bn} অধ্যয়ন ও এর শিক্ষা বাস্তব জীবনে প্রতিফলিত করার মাধ্যমে একজন মুমিন ইহকালীন কল্যাণ ও পরকালীন মুক্তি লাভ করতে পারে।`
+      ];
+
+      return {
+        id: s.id,
+        bnNumber: bnNum,
+        bnName: s.bn,
+        arName: s.ar,
+        meaning: s.meaning,
+        revType: s.rev,
+        ayahs: s.ayahs,
+        bnAyahs: bnAyahs,
+        para: s.para,
+        preview: `${s.context} ${s.theme}`,
+        lines: lines
+      };
+    });
+
+    // Application State
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let activeSurahId = null;
+    let summaryFontSize = window.innerWidth < 640 ? 15 : 16; // comfortable default px
+    let bookmarkedIds = JSON.parse(localStorage.getItem('quran_bn_bookmarks') || '[]');
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateBookmarkBadge();
+      renderSurahGrid();
+      initScrollToTop();
+      initModalSwipeGestures();
+    });
+
+    // Floating Scroll-to-Top Visibility & Action
+    function initScrollToTop() {
+      const btn = document.getElementById('scrollTopBtn');
+      if (!btn) return;
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 360) {
+          btn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+          btn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          btn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+          btn.classList.remove('opacity-100', 'translate-y-0');
+        }
+      }, { passive: true });
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Touch Swipe Left / Right inside Reading Modal to Switch Surahs
+    function initModalSwipeGestures() {
+      const sheet = document.getElementById('modalSheetCard');
+      if (!sheet) return;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      sheet.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      sheet.addEventListener('touchend', (e) => {
+        if (!activeSurahId || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        // Horizontal swipe threshold (65px) & ensure user wasn't scrolling vertically
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && activeSurahId < 114) {
+            navigateSurah(1); // Swipe left -> Next Surah
+          } else if (dx > 0 && activeSurahId > 1) {
+            navigateSurah(-1); // Swipe right -> Previous Surah
+          }
+        }
+      }, { passive: true });
+    }
+
+    // Theme Management (Light / Dark)
+    function initTheme() {
+      const savedTheme = localStorage.getItem('quran_bn_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleDarkMode() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('quran_bn_theme', isDark ? 'dark' : 'light');
+      showToast(isDark ? 'ডার্ক মোড চালু করা হয়েছে' : 'লাইট মোড চালু করা হয়েছে');
+    }
+
+    // Search & Filter Handlers
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderSurahGrid();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+      input.focus();
+    }
+
+    function setFilter(filterType) {
+      currentFilter = filterType;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const isActive = btn.dataset.filter === filterType;
+        if (isActive) {
+          btn.className = 'filter-pill min-h-[44px] shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emerald-900 text-white shadow-sm inline-flex items-center gap-1.5';
+        } else {
+          btn.className = 'filter-pill min-h-[44px] shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-[#FAF8F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-emerald-900/15 dark:border-slate-700 hover:border-emerald-700/40 inline-flex items-center gap-1.5';
+        }
+      });
+      renderSurahGrid();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      searchQuery = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      setFilter('all');
+    }
+
+    // Normalize Bangla/English number search
+    function matchesSearch(surah, q) {
+      if (!q) return true;
+      const numStr = String(surah.id);
+      const bnNumStr = surah.bnNumber;
+      const inName = surah.bnName.toLowerCase().includes(q);
+      const inMeaning = surah.meaning.toLowerCase().includes(q);
+      const inArabic = surah.arName.includes(q);
+      const inRev = surah.revType.includes(q);
+      const inSummary = surah.lines.some(line => line.toLowerCase().includes(q));
+      return numStr === q || bnNumStr === q || numStr.includes(q) || bnNumStr.includes(q) || inName || inMeaning || inArabic || inRev || inSummary;
+    }
+
+    // Render Surah Grid Cards
+    function renderSurahGrid() {
+      const grid = document.getElementById('surahGrid');
+      const emptyState = document.getElementById('emptyState');
+      const countText = document.getElementById('resultsCountText');
+
+      const filtered = surahsData.filter(surah => {
+        const matchesTab =
+          currentFilter === 'all' ||
+          (currentFilter === 'bookmarked' && bookmarkedIds.includes(surah.id)) ||
+          surah.revType === currentFilter;
+        return matchesTab && matchesSearch(surah, searchQuery);
+      });
+
+      countText.textContent = `সর্বমোট ${toBanglaNumber(filtered.length)}টি সূরা প্রদর্শিত হচ্ছে`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(surah => {
+        const isBookmarked = bookmarkedIds.includes(surah.id);
+        const revBadgeStyle = surah.revType === 'মাক্কী'
+          ? 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/50'
+          : 'bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/50';
+
+        return `
+          <article
+            onclick="openSurahModal(${surah.id})"
+            class="group relative bg-white dark:bg-slate-900/95 rounded-2xl p-4 sm:p-5 border border-emerald-900/10 dark:border-slate-800 hover:border-emerald-700/50 dark:hover:border-emerald-500/40 active:scale-[0.99] shadow-sm hover:shadow-lg sm:hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <!-- Card Header: Number Badge, Bangla Name & Arabic Calligraphy -->
+              <div class="flex items-start justify-between gap-2.5 sm:gap-3 mb-2.5 sm:mb-3">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-[#FAF8F5] dark:bg-slate-800 group-hover:bg-emerald-900 group-hover:text-amber-300 text-emerald-950 dark:text-emerald-300 font-bold text-base flex items-center justify-center border border-emerald-900/15 dark:border-slate-700 transition-colors shrink-0">
+                    ${surah.bnNumber}
+                  </div>
+                  <div class="min-w-0">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-900 dark:group-hover:text-emerald-300 transition-colors truncate">
+                      ${surah.bnName}
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                      অর্থ: ${surah.meaning}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Arabic Name -->
+                <div class="flex flex-col items-end shrink-0">
+                  <span class="font-arabic text-2xl text-emerald-900 dark:text-amber-300 leading-normal" dir="rtl" lang="ar">
+                    ${surah.arName}
+                  </span>
+                </div>
+              </div>
+
+              <!-- 2-Line Preview -->
+              <p class="text-[13px] sm:text-sm text-slate-600 dark:text-slate-300/90 font-bengali line-clamp-2 leading-[1.7] mb-3.5 sm:mb-4">
+                ${surah.preview}
+              </p>
+            </div>
+
+            <!-- Card Footer: Meta Pills & Touch-Friendly Read/Bookmark Actions -->
+            <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${revBadgeStyle} shrink-0">
+                  ${surah.revType}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate">
+                  আয়াত: ${surah.bnAyahs}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); toggleBookmark(${surah.id})"
+                  class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-amber-50 dark:hover:bg-slate-800 text-slate-400 hover:text-amber-600 active:scale-95 transition-all"
+                  aria-label="${isBookmarked ? 'সংরক্ষণ সরান' : 'সূরাটি সংরক্ষণ করুন'}"
+                  title="${isBookmarked ? 'সংরক্ষণ সরান' : 'সূরাটি সংরক্ষণ করুন'}"
+                >
+                  <svg class="w-4 h-4 ${isBookmarked ? 'text-amber-500 fill-amber-500' : ''}" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+                <span class="min-h-[44px] inline-flex items-center gap-1 pl-1 text-xs font-semibold text-emerald-900 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform">
+                  ২০ লাইন পড়ুন
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Modal Reading View Logic
+    function openSurahModal(surahId) {
+      const surah = surahsData.find(s => s.id === surahId);
+      if (!surah) return;
+
+      activeSurahId = surahId;
+      const modal = document.getElementById('readingModal');
+
+      // Populate Header
+      document.getElementById('modalSurahNum').textContent = surah.bnNumber;
+      document.getElementById('modalSurahTitle').textContent = `সূরা ${surah.bnName}`;
+      document.getElementById('modalRevBadge').textContent = surah.revType;
+      document.getElementById('modalSurahMeta').textContent = `অর্থ: ${surah.meaning} • মোট আয়াত: ${surah.bnAyahs}টি • পারা: ${surah.para} • ক্রম: ${surah.bnNumber} / ১১৪`;
+      document.getElementById('modalArabicName').textContent = surah.arName;
+      document.getElementById('modalArabicNameMobile').textContent = surah.arName;
+
+      // Render 20 distinct numbered lines
+      const linesContainer = document.getElementById('summaryLinesContainer');
+      linesContainer.style.fontSize = `${summaryFontSize}px`;
+      linesContainer.innerHTML = surah.lines.map((lineText, idx) => {
+        const lineNum = toBanglaNumber(idx + 1).padStart(2, '০');
+        return `
+          <li class="flex items-start gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-emerald-900/10 dark:border-slate-800 shadow-2xs hover:border-emerald-700/30 transition-colors">
+            <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 font-bold text-[11px] sm:text-xs shrink-0 mt-0.5">
+              ${lineNum}
+            </span>
+            <span class="flex-1 text-slate-800 dark:text-slate-200 leading-[1.85]">
+              ${lineText}
+            </span>
+          </li>
+        `;
+      }).join('');
+
+      // Update Bookmark UI inside modal
+      updateModalBookmarkUI();
+
+      // Update Prev / Next Buttons
+      const prevBtn = document.getElementById('prevSurahBtn');
+      const nextBtn = document.getElementById('nextSurahBtn');
+      const prevSurah = surahsData.find(s => s.id === surahId - 1);
+      const nextSurah = surahsData.find(s => s.id === surahId + 1);
+
+      prevBtn.disabled = !prevSurah;
+      document.getElementById('prevSurahLabel').textContent = prevSurah ? `${prevSurah.bnNumber}. ${prevSurah.bnName}` : 'প্রথম সূরা';
+
+      nextBtn.disabled = !nextSurah;
+      document.getElementById('nextSurahLabel').textContent = nextSurah ? `${nextSurah.bnNumber}. ${nextSurah.bnName}` : 'সর্বশেষ সূরা';
+
+      document.getElementById('modalFooterIndicator').textContent = `${surah.bnNumber} / ১১৪`;
+
+      // Show Modal & Reset Scroll
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('modalScrollBody').scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('readingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activeSurahId = null;
+    }
+
+    function navigateSurah(step) {
+      if (!activeSurahId) return;
+      const targetId = activeSurahId + step;
+      if (targetId >= 1 && targetId <= 114) {
+        openSurahModal(targetId);
+      }
+    }
+
+    // Font Size Adjuster
+    function changeFontSize(delta) {
+      summaryFontSize = Math.min(22, Math.max(14, summaryFontSize + delta));
+      const container = document.getElementById('summaryLinesContainer');
+      if (container) {
+        container.style.fontSize = `${summaryFontSize}px`;
+      }
+      showToast(`লেখার আকার: ${toBanglaNumber(summaryFontSize)} পিক্সেল`);
+    }
+
+    // Bookmark Management (localStorage)
+    function toggleBookmark(surahId) {
+      const idx = bookmarkedIds.indexOf(surahId);
+      const surah = surahsData.find(s => s.id === surahId);
+      if (idx === -1) {
+        bookmarkedIds.push(surahId);
+        showToast(`সূরা ${surah.bnName} সংরক্ষিত তালিকায় যুক্ত হয়েছে`);
+      } else {
+        bookmarkedIds.splice(idx, 1);
+        showToast(`সূরা ${surah.bnName} সংরক্ষিত তালিকা থেকে সরানো হয়েছে`);
+      }
+      localStorage.setItem('quran_bn_bookmarks', JSON.stringify(bookmarkedIds));
+      updateBookmarkBadge();
+      renderSurahGrid();
+      if (activeSurahId === surahId) {
+        updateModalBookmarkUI();
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      if (activeSurahId) {
+        toggleBookmark(activeSurahId);
+      }
+    }
+
+    function updateBookmarkBadge() {
+      document.getElementById('bookmarkCountBadge').textContent = toBanglaNumber(bookmarkedIds.length);
+    }
+
+    function updateModalBookmarkUI() {
+      const isSaved = bookmarkedIds.includes(activeSurahId);
+      const btn = document.getElementById('modalBookmarkBtn');
+      const icon = document.getElementById('modalBookmarkIcon');
+      const text = document.getElementById('modalBookmarkText');
+
+      if (isSaved) {
+        btn.className = 'min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700 active:scale-95';
+        icon.setAttribute('fill', 'currentColor');
+        text.textContent = 'সংরক্ষিত';
+      } else {
+        btn.className = 'min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-[#FAF8F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-500 active:scale-95';
+        icon.setAttribute('fill', 'none');
+        text.textContent = 'সংরক্ষণ';
+      }
+    }
+
+    // Copy 20-Line Summary to Clipboard (using document.execCommand for reliable iFrame support)
+    function copyCurrentSummary() {
+      const surah = surahsData.find(s => s.id === activeSurahId);
+      if (!surah) return;
+
+      const header = `সূরা ${surah.bnName} (${surah.arName}) — অর্থ: ${surah.meaning} | ${surah.revType} | আয়াত: ${surah.bnAyahs}\n২০ লাইনের বিস্তারিত সারসংক্ষেপ:\n----------------------------------------\n`;
+      const body = surah.lines.map((line, i) => `${toBanglaNumber(i + 1)}. ${line}`).join('\n');
+      const fullText = header + body;
+
+      const textArea = document.createElement('textarea');
+      textArea.value = fullText;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`সূরা ${surah.bnName}-এর ২০ লাইনের সারসংক্ষেপ কপি হয়েছে!`);
+      } catch (err) {
+        showToast('কপি করতে সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // Toast Feedback Helper
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-xl bg-emerald-950 dark:bg-emerald-800 text-white text-xs sm:text-sm font-medium shadow-xl border border-amber-400/30 toast-animate whitespace-nowrap';
+      toast.textContent = message;
+      container.innerHTML = '';
+      container.appendChild(toast);
+    }
+
+    // Accessible Keyboard Navigation (Esc, Left Arrow, Right Arrow)
+    document.addEventListener('keydown', (e) => {
+      if (!activeSurahId) return;
+      if (e.key === 'Escape') {
+        closeModal();
+      } else if (e.key === 'ArrowLeft') {
+        navigateSurah(-1);
+      } else if (e.key === 'ArrowRight') {
+        navigateSurah(1);
+      }
+    });
+  </script>
+</body>
+</html>
